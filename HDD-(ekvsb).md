@@ -1,0 +1,260 @@
+[ekvsb](https://github.com/sile/ekvsb)を用いたHDD上でのベンチマーク結果。
+
+CannyLSが想定している「大容量HDD上でのランダムアクセスワークロード」
+
+測定環境
+-------
+
+- CPU: 32 * `Intel(R) Xeon(R) CPU E5-2630L v3 @ 1.80GHz`
+- RAM: 64GB
+- DISK(HDD):
+  - 容量: 3TB
+  - 回転数: 15,000rpm
+  - ファイルシステムフォーマット: xfs
+
+測定内容(概要)
+------------
+
+TODO:
+- 1TBのデータ
+- キーサイズ: 16bytes
+- 値のサイズ:
+  - 100KB
+  - 1MB
+  - 10MB
+  - TODO: 全体的な傾向は同じなので、1MB以外は軽く触れるだけ？
+- 測定コマンド
+  - PUT(新規), GET, DELETE, PUT(上書き)
+- 事前にページキャッシュはフラッシュ
+- それぞれ別のHDDを使用
+- cannylsのパラメータ:
+  - journal_sync_interval
+- 指標:
+  - レイテンシは... (秒単位)
+
+比較対象
+--------
+
+- cannyls
+- rocksdb
+- filesystem
+  - xfs (ただしこれを選択した明確な意図はない)
+
+### バージョン
+
+- cannyls: TODO
+- cannyls(sync): `journal_sync_interval = 0`
+- rocksdb: TODO
+- ekvsb: TODO
+
+### 注意
+
+- RocksDBのパラメータはデフォルトのもの(TODO: link)を使用しており特にチューニングは行っていない
+- そもそもRocksDB自体が"especially suited for storing data on flash drives (by [README.md](https://github.com/facebook/rocksdb/blob/141ef7f8d37e03a9f3c2d726099f634e2e82c908/README.md))"と記載のある通り、HDD向けには設計されていないので、比較対象としては不適切なところがある:
+  - 「Rustから利用可能」かつ「有名な組み込みKVS」という点で、あまり選択肢が無かったので仕方なくRocksDBを比較対象とした
+
+測定結果
+-------
+
+### PUT (新規)
+
+TODO: 結果概要をここに書く
+- レイテンシの中央値は`xfs`が一番
+- スループットが高く、レイテンシの安定性があるのは`cannyls`
+- `rocksdb`は...
+- `xfs`は、データサイズが大きくなるほど、性能効率が上がっている (ディレクトリやファイル作成のオーバーヘッド？)
+
+`cannyls(sync)`の場合の性能に関しては...を参照のこと
+
+#### データサイズ=100KB
+
+TODO: 所要時間を結果に追加 (データサイズを変えた場合の性能変化が分かりやすいように)
+
+| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+|--------|----------:|---------------:|-----------------:|---------------:|
+| cannyls | 2,552.173 |   0.000358 |  0.001475 |  1.261304 |
+| cannyls(sync) | 1,403.774 | 0.000519 | 0.005121 | 1.189983 |
+|     xfs | 95.922 | 0.000125 |  0.210620 |  9.309418 |
+| rocksdb | 23.505 | 0.029796 |  0.259761 | 703.077684 |
+
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/62dcb826-cd5c-11e8-8869-97c5e3450f62" width="160px" alt="PUT(new): kvs=cannyls, datasize=100KB" title="PUT(new): kvs=cannyls, datasize=100KB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/64e778cc-cd5c-11e8-989e-9b8ded99bca4" width="160px" alt="PUT(new): kvs=cannyls(sync), datasize=100KB" title="PUT(new): kvs=cannyls(sync), datasize=100KB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/6dca30f6-cd5c-11e8-8784-591e24540e2a" width="160px" alt="PUT(new): kvs=xfs, datasize=100KB" title="PUT(new): kvs=xfs, datasize=100KB"/>
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/6c0af318-cd5c-11e8-9c34-ebd81436f1ca" width="160px" alt="PUT(new): kvs=rocksdb, datasize=100KB" title="PUT(new): kvs=rocksdb, datasize=100KB"/>
+
+#### データサイズ=1MB
+
+| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+|--------|----------:|---------------:|-----------------:|---------------:|
+| cannyls | 217.070 |   0.004342 |  0.012747 |  1.591087 |
+| cannyls(sync) | 142.533 | 0.006241 | 0.022470 | 1.369462 |
+| xfs     | 54.699 | 0.000699 |  0.473626 |  2.605536 |
+| rocksdb |  2.954 | 0.235579 |  1.956971 | 960.785539 |
+
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/75221148-cd5c-11e8-8c2b-536445e573e8" width="160px" alt="PUT(new): kvs=cannyls, datasize=1MB" title="PUT(new): kvs=cannyls, datasize=1MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/79e4cf2c-cd5c-11e8-8afe-46e12fe6053f" width="160px" alt="PUT(new): kvs=cannyls(sync), datasize=1MB" title="PUT(new): kvs=cannyls(sync), datasize=1MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/7f52812a-cd5c-11e8-97f0-cc6912e2400e" width="160px" alt="PUT(new): kvs=xfs, datasize=1MB" title="PUT(new): kvs=xfs, datasize=1MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/8444a988-cd5c-11e8-8a94-2a1fb11bb6f3" width="160px" alt="PUT(new): kvs=cannyls, datasize=1MB" title="PUT(new): kvs=rocksdb, datasize=1MB" />
+
+#### データサイズ=10MB
+
+| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+|--------|----------:|---------------:|-----------------:|---------------:|
+| cannyls | 22.439 | 0.043889 |  0.075065 |  0.498525 |
+| cannyls(sync) | 22.454 | 0.043010 | 0.084834 | 1.663457 |
+| xfs     | 13.480 | 0.006345 |  1.256966 |  2.484090 |
+| rocksdb |  0.403 | 1.733949 | 11.826268 | 790.836380 |
+
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/87e19466-cd5c-11e8-8619-172b2e35a73d" width="160px" alt="PUT(new): kvs=cannyls, datasize=10MB" title="PUT(new): kvs=cannyls, datasize=10MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/8bc7cc58-cd5c-11e8-89f1-f5c5377567c0" width="160px" alt="PUT(new): kvs=cannyls(sync), datasize=10MB" title="PUT(new): kvs=cannyls(sync), datasize=10MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/8e8a7800-cd5c-11e8-80e9-c1d1a38e5976" width="160px" alt="PUT(new): kvs=xfs, datasize=10MB" title="PUT(new): kvs=xfs, datasize=10MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/927f1c22-cd5c-11e8-9563-8bc1885093be" width="160px" alt="PUT(new): kvs=cannyls, datasize=10MB" title="PUT(new): kvs=rocksdb, datasize=10MB" />
+
+### PUT (更新)
+
+全体の1%に対して更新を実施
+
+#### データサイズ=100KB、件数=TODO
+
+| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+|--------|----------:|---------------:|-----------------:|---------------:|
+| cannyls | 590.816 | 0.01473 |  0.010359 |  0.037559 |
+| cannyls(sync) | 348.833 | 0.001955 | 0.016928 | 1.185657 |
+| xfs     | 27.567 | 0.031768 |  0.075660 |  3.659143 |
+| rocksdb |  98.944 | 0.010346 | 0.037739 | 0.182336 |
+
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/8f6de05e-cd52-11e8-9e46-592c67cea196" width="160px" alt="PUT(update): kvs=cannyls, datasize=100KB" title="PUT(update): kvs=cannyls, datasize=100KB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/95c719d4-cd52-11e8-9c6f-49b691903a17" width="160px" alt="PUT(update): kvs=cannyls(sync), datasize=100KB" title="PUT(update): kvs=cannyls(sync), datasize=100KB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/a21120ae-cd52-11e8-91f3-6d20c0471ad2" width="160px" alt="PUT(update): kvs=xfs, datasize=100KB" title="PUT(update): kvs=xfs, datasize=100KB"/>
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/f698a10a-cd53-11e8-9de1-35db30c02151" width="160px" alt="PUT(update): kvs=rocksdb, datasize=100KB" title="PUT(update): kvs=rocksdb, datasize=100KB"/>
+
+#### データサイズ=1MB
+
+| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+|--------|----------:|---------------:|-----------------:|---------------:|
+| cannyls | 222.293 | 0.004191 |  0.014692 |  0.035776 |
+| cannyls(sync) | 163.345 | 0.006310 | 0.019325 | 0.522372 |
+| xfs     | 21.004 | 0.043746 |  0.097234 |  2.283350 |
+| rocksdb |  4.751 | 0.194194 | 0.468607 | 0.470332 |
+
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/fd1418b2-cd52-11e8-8fc3-c9edd8169300" width="160px" alt="PUT(update): kvs=cannyls, datasize=1MB" title="PUT(update): kvs=cannyls, datasize=1MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/00f3e4a8-cd53-11e8-9510-1daf3ef74e4f" width="160px" alt="PUT(update): kvs=cannyls(sync), datasize=1MB" title="PUT(update): kvs=cannyls(sync), datasize=1MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/03e521d6-cd53-11e8-90f7-9f01c2ab72f6" width="160px" alt="PUT(update): kvs=xfs, datasize=1MB" title="PUT(update): kvs=xfs, datasize=1MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/07e0e8e2-cd53-11e8-9f13-ec13082bb4c2" width="160px" alt="PUT(update): kvs=cannyls, datasize=1MB" title="PUT(update): kvs=rocksdb, datasize=1MB" />
+
+#### データサイズ=10MB
+
+| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+|--------|----------:|---------------:|-----------------:|---------------:|
+| cannyls | 36.206 | 0.010537 |  0.072840 |  0.081998 |
+| cannyls(sync) | 33.478 | 0.022547 | 0.077606 | 0.109275 |
+| xfs     | 8.712 | 0.114569 |  0.327141 |  0.558513 |
+| rocksdb |  0.351 | 2.065413 | 14.258073 | 27.805194 |
+
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/0d6552e4-cd53-11e8-9987-df156e67639a" width="160px" alt="PUT(update): kvs=cannyls, datasize=10MB" title="PUT(update): kvs=cannyls, datasize=10MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/10440dfc-cd53-11e8-9b5f-d78e0ba8b2d9" width="160px" alt="PUT(update): kvs=cannyls(sync), datasize=10MB" title="PUT(update): kvs=cannyls(sync), datasize=10MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/1312bef2-cd53-11e8-92e6-3b69e36e8aea" width="160px" alt="PUT(update): kvs=xfs, datasize=10MB" title="PUT(update): kvs=xfs, datasize=10MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/18d8ab44-cd53-11e8-849b-180aa1e6706f" width="160px" alt="PUT(update): kvs=cannyls, datasize=10MB" title="PUT(update): kvs=rocksdb, datasize=10MB" />
+
+### GET
+
+NOTE: 全体の1%に対して無作為にGETを発行
+
+TODO: 結果概要
+
+TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサイズを増やしたらまた性能が変化しそう。cannylsはそもそもダイレクトI/Oを使用していないので、その辺りの影響は受けない。TODO: ページキャッシュの影響を確かめるためにrocksdbで同じベンチマークを二回流してみて二回目が最初から早くなること確認する)
+
+#### データサイズ=100KB
+
+| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+|--------|----------:|---------------:|-----------------:|---------------:|
+| cannyls | 101.547 |   0.009848|  0.015516|  0.072573 |
+| cannyls(sync) | 104.151 | 0.009563 | 0.015115 | 0.192162 |
+|     xfs | 32.009 | 0.025806 |  0.060545 |  4.122876 |
+| rocksdb | 24.298| 0.018690 |  0.849928 | 3.852956 |
+
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/987fdf94-cd5c-11e8-9972-b15a7f9f21dc" width="160px" alt="GET: kvs=cannyls, datasize=100KB" title="GET: kvs=cannyls, datasize=100KB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/9e5e964e-cd5c-11e8-9339-153e863d4fb3" width="160px" alt="GET: kvs=cannyls(sync), datasize=100KB" title="GET: kvs=cannyls(sync), datasize=100KB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/a2b1d8f0-cd5c-11e8-81bc-f2612ea7d854" width="160px" alt="GET: kvs=xfs, datasize=100KB" title="GET: kvs=xfs, datasize=100KB"/>
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/ab89bb50-cd5c-11e8-9671-c59936e3a0c9" width="160px" alt="GET: kvs=rocksdb, datasize=100KB" title="GET: kvs=rocksdb, datasize=100KB"/>
+
+#### データサイズ=1MB
+
+| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+|--------|----------:|---------------:|-----------------:|---------------:|
+| cannyls | 63.331 | 0.015778 |  0.021745 |  0.040909 |
+| cannyls(sync) | 63.949 | 0.015586 | 0.021668 | 0.095330 |
+|     xfs | 19.033 | 0.048192 |  0.082145 |  2.594533 |
+| rocksdb |  3.142 | 0.056083 |  2.198023 |  4.455123 |
+
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/b30e8784-cd5c-11e8-8087-3d49a7430514" width="160px" alt="GET: kvs=cannyls, datasize=1MB" title="GET: kvs=cannyls, datasize=1MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/b6608810-cd5c-11e8-8729-b4ef70299161" width="160px" alt="GET: kvs=cannyls(sync), datasize=1MB" title="GET: kvs=cannyls(sync), datasize=1MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/b9f3adc2-cd5c-11e8-8781-0f4c2f087d7f" width="160px" alt="GET: kvs=xfs, datasize=1MB" title="GET: kvs=xfs, datasize=1MB"/>
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/bc8a147c-cd5c-11e8-975d-1a292b1a858b" width="160px" alt="GET: kvs=rocksdb, datasize=1MB" title="GET: kvs=rocksdb, datasize=1MB"/>
+
+#### データサイズ=10MB
+
+| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+|--------|----------:|---------------:|-----------------:|---------------:|
+| cannyls | 13.734 | 0.072592 |  0.083659 |  0.098612 |
+| cannyls(sync) | 14.248 | 0.069988 | 0.081944 | 0.094999 |
+|     xfs |  5.759 | 0.167162 |  0.269709 |  1.045060 |
+| rocksdb |  1.107 | 0.858279 |  2.338944 |  2.997740 |
+
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/c047c60e-cd5c-11e8-9b8c-d7421e50f693" width="160px" alt="GET: kvs=cannyls, datasize=10MB" title="GET: kvs=cannyls, datasize=10MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/c3ca2d8a-cd5c-11e8-9e09-e6bf1ef8f8c6" width="160px" alt="GET: kvs=cannyls(sync), datasize=10MB" title="GET: kvs=cannyls(sync), datasize=10MB" />
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/c8deed9c-cd5c-11e8-8b5c-91ef22833bee" width="160px" alt="GET: kvs=xfs, datasize=10MB" title="GET: kvs=xfs, datasize=10MB"/>
+<img src="https://media.github.o-in.dwango.co.jp/user/50/files/cd985724-cd5c-11e8-87c4-21099a56e141" width="160px" alt="GET: kvs=rocksdb, datasize=10MB" title="GET: kvs=rocksdb, datasize=10MB"/>
+
+### DELETE
+
+#### データサイズ=100KB
+
+| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+|--------|----------:|---------------:|-----------------:|---------------:|
+| cannyls | 5,838.170 | 0.000169 |  0.000181 |  0.030402 |
+| cannyls(sync) | 4,810.811 | 0.000169 | 0.000355 | 0.136506 |
+|     xfs |  38.753 | 0.018704 |  0.061354 |  3.680779 |
+| rocksdb | 118,899.689 | 0.000008 |  0.000015 |  0.001429 |
+
+#### データサイズ=1MB
+
+| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+|--------|----------:|---------------:|-----------------:|---------------:|
+| cannyls | 5,854.403 | 0.000169 |  0.000181 |  0.000651 |
+| cannyls(sync) | 4,847.301 | 0.000167 | 0.000340 | 0.029850 |
+|     xfs |  34.177 | 0.026111 |  0.061702 |  2.431488 |
+| rocksdb | 308,862.363 | 0.000003 |  0.000005 |  0.000527 |
+
+#### データサイズ=10MB
+
+| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+|--------|----------:|---------------:|-----------------:|---------------:|
+| cannyls | 5,824.257 | 0.000168 |  0.000186 |  0.000887 |
+| cannyls(sync) | 4,971.541 | 0.000168 | 0.000487 | 0.000502 |
+|     xfs |  44.313 | 0.020823 |  0.063784 |  0.098553 |
+| rocksdb | 95,195.420 | 0.000006 |  0.000015 |  0.001647 |
+
+### LOAD
+
+起動に要した時間。
+
+- ページキャッシュは事前にクリア
+- xfsは実質何もしない場合の参考値扱い
+- timeコマンドで計測
+
+| KVS | データサイズ | 起動時間 |
+|-----|-----------:|--------:|
+| cannyls | 100 KB | 18.840 |
+| cannyls | 1 MB | 1.900 |
+| cannyls | 10 MB | 0.181 |
+| cannyls(sync) | 100 KB | 19.347 |
+| cannyls(sync) | 1 MB | 1.918 |
+| cannyls(sync) | 10 MB | 0.173 |
+| xfs | 100 KB | 0.018 |
+| xfs | 1 MB | 0.033|
+| xfs | 10 MB | 0.029 |
+| rocksdb | 100 KB | 170.773 |
+| rocksdb | 1 MB | 178.919 |
+| rocksdb | 10 MB | 112.335 |
+
