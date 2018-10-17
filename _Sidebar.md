@@ -17,7 +17,6 @@ Contents:
   - [[Storage Alignment and NVM Alignment]]
   - [[Storage Format]]
 - [[Benchmark]]
-  - [[HDD (ekvsb)]]
 - [[Metrics]]
 - [[Related Tools and Crates]]
 - [[FAQ]]
