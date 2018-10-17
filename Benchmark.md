@@ -123,10 +123,10 @@ TODO: 所要時間を結果に追加 (データサイズを変えた場合の性
 | xfs     | 27.567 | 0.031768 |  0.075660 |  3.659143 |
 | rocksdb |  98.944 | 0.010346 | 0.037739 | 0.182336 |
 
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/8f6de05e-cd52-11e8-9e46-592c67cea196" width="160px" alt="PUT(update): kvs=cannyls, datasize=100KB" title="PUT(update): kvs=cannyls, datasize=100KB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/95c719d4-cd52-11e8-9c6f-49b691903a17" width="160px" alt="PUT(update): kvs=cannyls(sync), datasize=100KB" title="PUT(update): kvs=cannyls(sync), datasize=100KB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/a21120ae-cd52-11e8-91f3-6d20c0471ad2" width="160px" alt="PUT(update): kvs=xfs, datasize=100KB" title="PUT(update): kvs=xfs, datasize=100KB"/>
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/f698a10a-cd53-11e8-9de1-35db30c02151" width="160px" alt="PUT(update): kvs=rocksdb, datasize=100KB" title="PUT(update): kvs=rocksdb, datasize=100KB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069545-279f2280-d22a-11e8-96f3-33a2bf2fe071.png" width="160px" alt="PUT(update): kvs=cannyls, datasize=100KB" title="PUT(update): kvs=cannyls, datasize=100KB" />
+<img src="https://user-images.githubusercontent.com/181413/47069549-2cfc6d00-d22a-11e8-8e6b-ef99b1a51aff.png" width="160px" alt="PUT(update): kvs=cannyls(sync), datasize=100KB" title="PUT(update): kvs=cannyls(sync), datasize=100KB" />
+<img src="https://user-images.githubusercontent.com/181413/47069558-308ff400-d22a-11e8-9ed7-f2dc5167905c.png" width="160px" alt="PUT(update): kvs=xfs, datasize=100KB" title="PUT(update): kvs=xfs, datasize=100KB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069567-34237b00-d22a-11e8-80d2-f9cb62fea59c.png" width="160px" alt="PUT(update): kvs=rocksdb, datasize=100KB" title="PUT(update): kvs=rocksdb, datasize=100KB"/>
 
 #### データサイズ=1MB
 
@@ -137,10 +137,10 @@ TODO: 所要時間を結果に追加 (データサイズを変えた場合の性
 | xfs     | 21.004 | 0.043746 |  0.097234 |  2.283350 |
 | rocksdb |  4.751 | 0.194194 | 0.468607 | 0.470332 |
 
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/fd1418b2-cd52-11e8-8fc3-c9edd8169300" width="160px" alt="PUT(update): kvs=cannyls, datasize=1MB" title="PUT(update): kvs=cannyls, datasize=1MB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/00f3e4a8-cd53-11e8-9510-1daf3ef74e4f" width="160px" alt="PUT(update): kvs=cannyls(sync), datasize=1MB" title="PUT(update): kvs=cannyls(sync), datasize=1MB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/03e521d6-cd53-11e8-90f7-9f01c2ab72f6" width="160px" alt="PUT(update): kvs=xfs, datasize=1MB" title="PUT(update): kvs=xfs, datasize=1MB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/07e0e8e2-cd53-11e8-9f13-ec13082bb4c2" width="160px" alt="PUT(update): kvs=cannyls, datasize=1MB" title="PUT(update): kvs=rocksdb, datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069620-57e6c100-d22a-11e8-9973-dbbcdafe9769.png" width="160px" alt="PUT(update): kvs=cannyls, datasize=1MB" title="PUT(update): kvs=cannyls, datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069644-6503b000-d22a-11e8-8658-f51cb93cec35.png" width="160px" alt="PUT(update): kvs=cannyls(sync), datasize=1MB" title="PUT(update): kvs=cannyls(sync), datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069654-68973700-d22a-11e8-9c71-3de1e3337e12.png" width="160px" alt="PUT(update): kvs=xfs, datasize=1MB" title="PUT(update): kvs=xfs, datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069660-6b922780-d22a-11e8-9df7-d3ced61fa6ae.png" width="160px" alt="PUT(update): kvs=cannyls, datasize=1MB" title="PUT(update): kvs=rocksdb, datasize=1MB" />
 
 #### データサイズ=10MB
 
@@ -151,10 +151,10 @@ TODO: 所要時間を結果に追加 (データサイズを変えた場合の性
 | xfs     | 8.712 | 0.114569 |  0.327141 |  0.558513 |
 | rocksdb |  0.351 | 2.065413 | 14.258073 | 27.805194 |
 
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/0d6552e4-cd53-11e8-9987-df156e67639a" width="160px" alt="PUT(update): kvs=cannyls, datasize=10MB" title="PUT(update): kvs=cannyls, datasize=10MB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/10440dfc-cd53-11e8-9b5f-d78e0ba8b2d9" width="160px" alt="PUT(update): kvs=cannyls(sync), datasize=10MB" title="PUT(update): kvs=cannyls(sync), datasize=10MB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/1312bef2-cd53-11e8-92e6-3b69e36e8aea" width="160px" alt="PUT(update): kvs=xfs, datasize=10MB" title="PUT(update): kvs=xfs, datasize=10MB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/18d8ab44-cd53-11e8-849b-180aa1e6706f" width="160px" alt="PUT(update): kvs=cannyls, datasize=10MB" title="PUT(update): kvs=rocksdb, datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069709-94b2b800-d22a-11e8-87fd-a41bc92e1f64.png" width="160px" alt="PUT(update): kvs=cannyls, datasize=10MB" title="PUT(update): kvs=cannyls, datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069712-97ada880-d22a-11e8-8268-aa1d1b190250.png" width="160px" alt="PUT(update): kvs=cannyls(sync), datasize=10MB" title="PUT(update): kvs=cannyls(sync), datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069716-9b412f80-d22a-11e8-977e-6f48cffff29d.png" width="160px" alt="PUT(update): kvs=xfs, datasize=10MB" title="PUT(update): kvs=xfs, datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069721-9da38980-d22a-11e8-9351-c963a88ff73b.png" width="160px" alt="PUT(update): kvs=cannyls, datasize=10MB" title="PUT(update): kvs=rocksdb, datasize=10MB" />
 
 ### GET
 
