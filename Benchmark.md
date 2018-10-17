@@ -173,10 +173,10 @@ TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサ�
 |     xfs | 32.009 | 0.025806 |  0.060545 |  4.122876 |
 | rocksdb | 24.298| 0.018690 |  0.849928 | 3.852956 |
 
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/987fdf94-cd5c-11e8-9972-b15a7f9f21dc" width="160px" alt="GET: kvs=cannyls, datasize=100KB" title="GET: kvs=cannyls, datasize=100KB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/9e5e964e-cd5c-11e8-9339-153e863d4fb3" width="160px" alt="GET: kvs=cannyls(sync), datasize=100KB" title="GET: kvs=cannyls(sync), datasize=100KB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/a2b1d8f0-cd5c-11e8-81bc-f2612ea7d854" width="160px" alt="GET: kvs=xfs, datasize=100KB" title="GET: kvs=xfs, datasize=100KB"/>
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/ab89bb50-cd5c-11e8-9671-c59936e3a0c9" width="160px" alt="GET: kvs=rocksdb, datasize=100KB" title="GET: kvs=rocksdb, datasize=100KB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069810-d7749000-d22a-11e8-8dca-7e75912e8f30.png" width="160px" alt="GET: kvs=cannyls, datasize=100KB" title="GET: kvs=cannyls, datasize=100KB" />
+<img src="https://user-images.githubusercontent.com/181413/47069821-dba0ad80-d22a-11e8-8c9a-8cd757c08fd9.png" width="160px" alt="GET: kvs=cannyls(sync), datasize=100KB" title="GET: kvs=cannyls(sync), datasize=100KB" />
+<img src="https://user-images.githubusercontent.com/181413/47069826-de9b9e00-d22a-11e8-8c57-e72db0b3d505.png" width="160px" alt="GET: kvs=xfs, datasize=100KB" title="GET: kvs=xfs, datasize=100KB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069838-e22f2500-d22a-11e8-9758-4c5d5e24ef62.png" width="160px" alt="GET: kvs=rocksdb, datasize=100KB" title="GET: kvs=rocksdb, datasize=100KB"/>
 
 #### データサイズ=1MB
 
@@ -187,10 +187,10 @@ TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサ�
 |     xfs | 19.033 | 0.048192 |  0.082145 |  2.594533 |
 | rocksdb |  3.142 | 0.056083 |  2.198023 |  4.455123 |
 
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/b30e8784-cd5c-11e8-8087-3d49a7430514" width="160px" alt="GET: kvs=cannyls, datasize=1MB" title="GET: kvs=cannyls, datasize=1MB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/b6608810-cd5c-11e8-8729-b4ef70299161" width="160px" alt="GET: kvs=cannyls(sync), datasize=1MB" title="GET: kvs=cannyls(sync), datasize=1MB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/b9f3adc2-cd5c-11e8-8781-0f4c2f087d7f" width="160px" alt="GET: kvs=xfs, datasize=1MB" title="GET: kvs=xfs, datasize=1MB"/>
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/bc8a147c-cd5c-11e8-975d-1a292b1a858b" width="160px" alt="GET: kvs=rocksdb, datasize=1MB" title="GET: kvs=rocksdb, datasize=1MB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069902-07239800-d22b-11e8-91a8-e9c0d7b376c5.png" width="160px" alt="GET: kvs=cannyls, datasize=1MB" title="GET: kvs=cannyls, datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069908-0b4fb580-d22b-11e8-83d1-78d882791d06.png" width="160px" alt="GET: kvs=cannyls(sync), datasize=1MB" title="GET: kvs=cannyls(sync), datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069917-10ad0000-d22b-11e8-850d-af16985ad809.png" width="160px" alt="GET: kvs=xfs, datasize=1MB" title="GET: kvs=xfs, datasize=1MB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069925-1571b400-d22b-11e8-9502-a17ddb0c519c.png" width="160px" alt="GET: kvs=rocksdb, datasize=1MB" title="GET: kvs=rocksdb, datasize=1MB"/>
 
 #### データサイズ=10MB
 
@@ -201,10 +201,10 @@ TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサ�
 |     xfs |  5.759 | 0.167162 |  0.269709 |  1.045060 |
 | rocksdb |  1.107 | 0.858279 |  2.338944 |  2.997740 |
 
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/c047c60e-cd5c-11e8-9b8c-d7421e50f693" width="160px" alt="GET: kvs=cannyls, datasize=10MB" title="GET: kvs=cannyls, datasize=10MB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/c3ca2d8a-cd5c-11e8-9e09-e6bf1ef8f8c6" width="160px" alt="GET: kvs=cannyls(sync), datasize=10MB" title="GET: kvs=cannyls(sync), datasize=10MB" />
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/c8deed9c-cd5c-11e8-8b5c-91ef22833bee" width="160px" alt="GET: kvs=xfs, datasize=10MB" title="GET: kvs=xfs, datasize=10MB"/>
-<img src="https://media.github.o-in.dwango.co.jp/user/50/files/cd985724-cd5c-11e8-87c4-21099a56e141" width="160px" alt="GET: kvs=rocksdb, datasize=10MB" title="GET: kvs=rocksdb, datasize=10MB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069975-36d2a000-d22b-11e8-877f-70d5316990b8.png" width="160px" alt="GET: kvs=cannyls, datasize=10MB" title="GET: kvs=cannyls, datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069980-3afebd80-d22b-11e8-89c6-81523154d67e.png" width="160px" alt="GET: kvs=cannyls(sync), datasize=10MB" title="GET: kvs=cannyls(sync), datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069986-3df9ae00-d22b-11e8-9ee7-d382cb45b60b.png" width="160px" alt="GET: kvs=xfs, datasize=10MB" title="GET: kvs=xfs, datasize=10MB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069993-418d3500-d22b-11e8-8ecd-d13d3a5ff2c5.png" width="160px" alt="GET: kvs=rocksdb, datasize=10MB" title="GET: kvs=rocksdb, datasize=10MB"/>
 
 ### DELETE
 
