@@ -14,7 +14,7 @@ Contents:
   - [[Data Region Allocator]]
   - [[In Memory Lump Index]]
   - [[I/O Scheduling based on Request Deadlines]]
-  - [[Storage Alignment and NVM Alignment]]
+  - [[Storage Block Size and NVM Block Size]]
   - [[Storage Format]]
 - [[Benchmark]]
 - [[Metrics]]
