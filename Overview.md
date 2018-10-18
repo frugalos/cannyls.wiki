@@ -50,7 +50,7 @@ CannyLSは"Canny Lump Storage"の略称であり、[["lump"|Terminology#lump]]�
 
 CannyLSでは、典型的には一つの[[ディスク|Terminology#ディスク]](e.g., HDD、SSD)に対して、一つの管理用OSスレッドが割り当てられ、それが該当ディスクに対する全ての操作リクエストを一括して管理することになる。<br />
 そのOSスレッドが管理する単位は、下記の図の[["デバイス"|Terminology#デバイス]]に相当する:
-![CannyLS Components](https://media.github.o-in.dwango.co.jp/user/50/files/e0509a72-c0b2-11e8-9218-851cb5c67dbb) <br />
+![CannyLS Components](https://user-images.githubusercontent.com/181413/47133147-5bd61a00-d2e2-11e8-9530-8d23b4fd883c.png) <br />
 上述の通り、典型的には一つのディスクに対して一つのデバイスが対応することになるので、例えばHDDが四本あるようなサーバでは四つのデバイス(i.e., OSスレッド)が起動することになる。
 
 各デバイスは、利用者から発行された要求群を[[デッドライン|Terminology#デッドライン]]に応じてスケジューリングするためのオンメモリの[[キュー|Terminology#要求キュー]]を有している。<br />
