@@ -12,7 +12,7 @@ Contents:
     - [[Journal Memory Buffer]]
     - [[Journal Region GC]]
   - [[Data Region Allocator]]
-  - [[On Memory Lump Index]]
+  - [[In Memory Lump Index]]
   - [[I/O Scheduling based on Request Deadlines]]
   - [[Storage Alignment and NVM Alignment]]
   - [[Storage Format]]
