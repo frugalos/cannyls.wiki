@@ -85,3 +85,7 @@ Dumping the obtained data:
 Hello, CannyLS
 ```
 実行すると `cannyls_wks/demo.lusf` ファイルが出来ます。
+
+# もう少し複雑な例
+[KaNiLS](https://github.com/frugalos/kanils)という、
+CannyLSの[Storageモジュール](https://docs.rs/cannyls/0.9.0/cannyls/storage/index.html)の公開メソッドを組み合わせたコマンドラインツールが参考になるかもしれません。
