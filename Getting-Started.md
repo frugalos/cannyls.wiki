@@ -23,7 +23,7 @@ cannyls = "0.9.0" # <-- この行を追加
 ```
 
 ## Hello, CannyLS
-次に、`src/main.rs`を以下のように書き換えます:
+`src/main.rs`を以下のように書き換えます:
 ```rust
 extern crate cannyls;
 
@@ -34,16 +34,20 @@ use cannyls::storage::Storage;
 fn main() {
     // Storageモジュールが利用するファイルを demo.lusf という名前で作成する
     // このファイルは最大で 1MB を利用する
+    // cf. https://docs.rs/cannyls/0.9.0/cannyls/nvm/struct.FileNvm.html
     let file: FileNvm = FileNvm::create("demo.lusf", 1_000_000).unwrap();
 
     // 作成したファイル `file` をCannyLSのストレージとして使えるようにする
+    // cf. https://docs.rs/cannyls/0.9.0/cannyls/storage/struct.Storage.html
     let mut storage: Storage<FileNvm> = Storage::create(file).unwrap();
 
     // CannyLSでは、keyは `LumpId` と呼ばれる構造体
+    // cf. https://docs.rs/cannyls/0.9.0/cannyls/lump/struct.LumpId.html
     // ここでは数0からLumpIdを一つ作成する
     let lump_id: LumpId = LumpId::new(0);
 
     // CannyLSでは、valueは `LumpData` と呼ばれる構造体
+    // cf. https://docs.rs/cannyls/0.9.0/cannyls/lump/struct.LumpData.html
     // ここでは文字列 `"Hello, CannyLS"` からLumpDataを一つ作成する
     let lump_data: LumpData = LumpData::new(Vec::from("Hello, CannyLS")).unwrap();
 
@@ -85,6 +89,14 @@ Dumping the obtained data:
 Hello, CannyLS
 ```
 実行すると `cannyls_wks/demo.lusf` ファイルが出来ます。
+
+CannyLSの実装上の中心的な構造体として、上でも用いた`Storage`構造体があります。  
+この構造体については、[Storage構造体のドキュメント](https://docs.rs/cannyls/0.9.0/cannyls/storage/struct.Storage.html)が参考になります。  
+上で用いなかったうちでも分かりやすいメソッドとして、ストレージのメタ情報を取得するための
+[`Storage::header`](https://docs.rs/cannyls/0.9.0/cannyls/storage/struct.Storage.html#method.header)
+や、ストレージに入っているデータ一覧を返す
+[`Storage::list`](https://docs.rs/cannyls/0.9.0/cannyls/storage/struct.Storage.html#method.list)
+などもあります。
 
 # もう少し複雑な例
 [KaNiLS](https://github.com/frugalos/kanils)という、
