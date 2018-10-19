@@ -1,17 +1,17 @@
-組み込みKVSであるCannyLSを実際にRustから呼び出して使っていきます。
+組み込みKVSであるCannyLSを実際にRustから呼び出して使う
 
-# とにかく使ってみる
+# PUTとGETのみを行う例
 ## 準備
-CannyLSは[cratesで公開済み](https://crates.io/crates/cannyls)なので、cargoを経由して簡単に利用できます。
-まず次のように作業用ディレクトリを作成し
+CannyLSは[cratesで公開済み](https://crates.io/crates/cannyls)であり、cargoを経由して簡単に利用できる。
+次のように作業用ディレクトリを作成し
 ```
 $ cargo new cannyls_wks
 $ cd cannyls_wks
 cannyls_wks$ ls .
 Cargo.toml	src
 ```
-`Cargo.toml`の`[dependencies]`に`cannyls = "0.9.0"`を追加してください。
-例えば次のようになります:
+`Cargo.toml`の`[dependencies]`に`cannyls = "0.9.0"`を追加する。
+これは例えば次のようになる:
 ```
 [package]
 name = "cannyls_wks"
@@ -19,11 +19,11 @@ version = "0.1.0"
 authors = ["yuuya uezato <yuuya_uezato@dwango.co.jp>"]
 
 [dependencies]
-cannyls = "0.9.0" # <-- この行を追加
+cannyls = "0.9.0" # <-- 追加
 ```
 
 ## Hello, CannyLS
-`src/main.rs`を以下のように書き換えます:
+`src/main.rs`を次のようにする:
 ```rust
 extern crate cannyls;
 
@@ -55,7 +55,7 @@ fn main() {
     let result: bool = storage.put(&lump_id, &lump_data).unwrap();
 
     if !result {
-        // データのputに成功したならば、`result==true`なのでここには来ないハズ
+        // データのputに成功したならば、`result==true`なのでここには来ない
         panic!("put failed for some reason...");
     }
 
@@ -88,16 +88,16 @@ Dumping the obtained data:
  LumpData { block_size: Some(BlockSize(512)), bytes: [72, 101, 108, 108, 111, 44, 32, 67, 97, 110, 110, 121, 76, 83] }
 Hello, CannyLS
 ```
-実行すると `cannyls_wks/demo.lusf` ファイルが出来ます。
+実行すると `cannyls_wks/demo.lusf` ファイルが出来る。このファイルは`rm`コマンドなどで削除して良い。
 
-CannyLSの実装上の中心的な構造体として、上でも用いた`Storage`構造体があります。  
-この構造体については、[Storage構造体のドキュメント](https://docs.rs/cannyls/0.9.0/cannyls/storage/struct.Storage.html)が参考になります。  
-上で用いなかったうちでも分かりやすいメソッドとして、ストレージのメタ情報を取得するための
+CannyLSの実装上の中心的な構造体として、上でも用いた`Storage`構造体がある。  
+この構造体については、[Storage構造体のドキュメント](https://docs.rs/cannyls/0.9.0/cannyls/storage/struct.Storage.html)を参考にされたい。  
+上で用いなかったメソッドのうちで分かりやすいものに、ストレージのメタ情報を取得するための
 [`Storage::header`](https://docs.rs/cannyls/0.9.0/cannyls/storage/struct.Storage.html#method.header)
 や、ストレージに入っているデータ一覧を返す
 [`Storage::list`](https://docs.rs/cannyls/0.9.0/cannyls/storage/struct.Storage.html#method.list)
-などもあります。
+などもある。
 
-# もう少し複雑な例
+# 少し複雑な例
 [KaNiLS](https://github.com/frugalos/kanils)という、
-CannyLSの[Storageモジュール](https://docs.rs/cannyls/0.9.0/cannyls/storage/index.html)の公開メソッドを組み合わせたコマンドラインツールが参考になるかもしれません。
+CannyLSの[Storageモジュール](https://docs.rs/cannyls/0.9.0/cannyls/storage/index.html)の公開メソッドを組み合わせたコマンドラインツールが参考になる。
