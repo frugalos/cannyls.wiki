@@ -1,4 +1,4 @@
-組み込みKVSであるCannyLSを実際にRustから呼び出して使う
+組み込みKVSであるCannyLSを実際にRustから呼び出して利用する。
 
 # PUTとGETのみを行う例
 ## 準備
