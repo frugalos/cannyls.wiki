@@ -98,6 +98,52 @@ CannyLSの実装上の中心的な構造体として、上でも用いた`Storag
 [`Storage::list`](https://docs.rs/cannyls/0.9.0/cannyls/storage/struct.Storage.html#method.list)
 などもある。
 
-# 少し複雑な例
+## 少し複雑な例
 [KaNiLS](https://github.com/frugalos/kanils)という、
 CannyLSの[Storageモジュール](https://docs.rs/cannyls/0.9.0/cannyls/storage/index.html)の公開メソッドを組み合わせたコマンドラインツールが参考になる。
+
+# Deviceモジュールを用いた実践例
+CannyLSに限らず、大規模なサービスの中でKVSを用いると、複数のスレッドで一つのストレージを扱いたくなる。
+Rust流の作法では`Arc<Mutex<...>>`としてmutex lockを用いた方法もあるが、CannyLSでは[Deviceモジュール](https://docs.rs/cannyls/0.9.0/cannyls/device/index.html)というより良い`Storage構造体`を管理する方法を提供している。
+
+```rust
+extern crate cannyls;
+extern crate futures;
+
+use cannyls::device::DeviceBuilder;
+use cannyls::lump::{LumpData, LumpId};
+use cannyls::nvm::FileNvm;
+use cannyls::storage::Storage;
+
+use futures::Future;
+
+use std::{thread, time};
+
+fn wait<E, F: Future<Error = E>>(mut f: F) -> Result<(), E> {
+    while !(f.poll())?.is_ready() {}
+    Ok(())
+}
+
+fn main() {
+    let file = FileNvm::create("demo.lusf", 1_000_000_000).unwrap();
+    let storage = Storage::create(file).unwrap();
+    let device = DeviceBuilder::new().spawn(|| Ok(storage));
+    let d = device.handle();
+    let _ = wait(d.request().wait_for_running().list()); // デバイスの起動を待機
+
+    let data = LumpData::new(vec![42; 1_000_000]).unwrap();
+    for i in 0..10 {
+        let lump_id = LumpId::new(i);
+        let future0 = d.request().put(lump_id, data.clone());
+        wait(future0).unwrap();
+    }
+    // thread::sleep(time::Duration::from_secs(3));
+}
+```
+
+```
+$ cargo run
+$ kanils List --storage demo.lusf
+there are no lumps
+```
+……？
