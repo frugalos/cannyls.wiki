@@ -73,8 +73,8 @@ CannyLSが主眼に置いている「大容量HDD上でのランダムアクセ�
 
 各操作の性能測定結果:
 - レイテンシの単位は秒
-- PUTおよびGETに関しては「秒間に処理されたデータ量(MB/秒)」を示す**スループット**のカラムの存在
-- DELETEに関しては「秒間に処理された操作数」を示す**秒間処理数**のカラムが存在
+- PUTおよびGETに関しては「秒間に処理されたデータ量(MB/秒)」を示す**スループット**カラムが存在
+- DELETEに関しては「秒間に処理された操作数」を示す**秒間処理数**カラムが存在
 - 図の掲載順は左から`cannyls, cannyls(sync), xfs, rocksdb`
 - 図のY軸(レイテンシ)の上限は五秒で固定
 
@@ -90,8 +90,6 @@ $ ekvsb plot png put.100kb.png --title "PUT(new): kvs=${KVS名}, datasize=100KB"
 
 #### データサイズ: 100KB
 
-TODO: 所要時間を結果に追加 (データサイズを変えた場合の性能変化が分かりやすいように)
-
 | KVS | スループット(MB/秒) | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
 | cannyls | 249.235 |   0.000358 |  0.001475 |  1.261304 |
@@ -103,6 +101,8 @@ TODO: 所要時間を結果に追加 (データサイズを変えた場合の性
 <img src="https://user-images.githubusercontent.com/181413/47069147-24576700-d229-11e8-9860-4498e68c1452.png" width="24%" alt="PUT(new): kvs=cannyls(sync), datasize=100KB" title="PUT(new): kvs=cannyls(sync), datasize=100KB" />
 <img src="https://user-images.githubusercontent.com/181413/47069163-2d483880-d229-11e8-817a-1afea485f84e.png" width="24%" alt="PUT(new): kvs=xfs, datasize=100KB" title="PUT(new): kvs=xfs, datasize=100KB"/>
 <img src="https://user-images.githubusercontent.com/181413/47069155-28838480-d229-11e8-812d-10f69bf5a98f.png" width="24%" alt="PUT(new): kvs=rocksdb, datasize=100KB" title="PUT(new): kvs=rocksdb, datasize=100KB"/>
+
+レイテンシの中央値に関してはxfsが一番小さな値を示しているが、レイテンシの安定性や
 
 #### データサイズ=1MB
 
@@ -279,3 +279,8 @@ TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサ�
 | rocksdb | 100 KB | 170.773 |
 | rocksdb | 1 MB | 178.919 |
 | rocksdb | 10 MB | 112.335 |
+
+結果総評
+-------
+
+個々の測定結果を見てみると必ずしもCannyLSが全てにおいて一番優れていた訳ではないが、CannyLSが目指している「安定した低レイテンシの提供」という点においては、現時点でもそれなりに達成できていることは示せたのではないかと思う。
