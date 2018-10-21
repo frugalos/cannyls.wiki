@@ -90,7 +90,7 @@ $ ekvsb plot png put.100kb.png --title "PUT(new): kvs=${KVS名}, datasize=100KB"
 
 #### データサイズ: 100KB
 
-| KVS | スループット(MB/秒) | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+| KVS | スループット | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
 | cannyls | **249.235** |   0.000358 |  **0.001475** |  1.261304 |
 | cannyls(sync) | 137.087 | 0.000519 | 0.005121 | **1.189983** |
@@ -107,7 +107,7 @@ rocksdbはDBのサイズが増加するにつれて性能が劣化し、また�
 
 #### データサイズ: 1MB
 
-| KVS | スループット(MB/秒) | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+| KVS | スループット | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
 | cannyls | **217.070** |   0.004342 |  **0.012747** |  1.591087 |
 | cannyls(sync) | 142.533 | 0.006241 | 0.022470 | **1.369462** |
@@ -123,7 +123,7 @@ rocksdbはDBのサイズが増加するにつれて性能が劣化し、また�
 
 #### データサイズ: 10MB
 
-| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+| KVS | スループット | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
 | cannyls | 224.392 | 0.043889 |  **0.075065** |  **0.498525** |
 | cannyls(sync) | **224.540** | 0.043010 | 0.084834 | 1.663457 |
@@ -137,29 +137,35 @@ rocksdbはDBのサイズが増加するにつれて性能が劣化し、また�
 
 全体的な傾向はデータサイズが1MBの時と似ているが、xfsのスループットが今回も向上しているのと、cannylsのジャーナルバッファ有無での性能差がほぼなくなっているのが特徴。
 
-### PUT (更新)
+### 操作: PUT(更新)
 
-全体の1%に対して更新を実施
+測定および結果生成コマンド(データサイズが100KBの場合):
+```console
+$ TODO: ekvsb workload PUT --count 10000000 --key-size 16 --value-size 100KiB --seed foo > workload.update.100kb.json
+$ ${対象KVS用の測定コマンド} < workload.update.100kb.json > result.update.100kb.json
+$ ekvsb summary < result.update.100kb.json
+$ ekvsb plot png update.100kb.png --title "PUT(update): kvs=${KVS名}, datasize=100KB" --y-max 5 < result.update.100kb.json
+```
 
-#### データサイズ=100KB、件数=TODO
+#### データサイズ: 100KB
 
-| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+| KVS | スループット | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
-| cannyls | 590.816 | 0.01473 |  0.010359 |  0.037559 |
-| cannyls(sync) | 348.833 | 0.001955 | 0.016928 | 1.185657 |
-| xfs     | 27.567 | 0.031768 |  0.075660 |  3.659143 |
-| rocksdb |  98.944 | 0.010346 | 0.037739 | 0.182336 |
+| cannyls | **57.696** | **0.001473** |  **0.010359** |  **0.037559** |
+| cannyls(sync) | 34.065 | 0.001955 | 0.016928 | 1.185657 |
+| xfs     | 2.692 | 0.031768 |  0.075660 |  3.659143 |
+| rocksdb |  9.662 | 0.010346 | 0.037739 | 0.182336 |
 
 <img src="https://user-images.githubusercontent.com/181413/47069545-279f2280-d22a-11e8-96f3-33a2bf2fe071.png" width="24%" alt="PUT(update): kvs=cannyls, datasize=100KB" title="PUT(update): kvs=cannyls, datasize=100KB" />
 <img src="https://user-images.githubusercontent.com/181413/47069549-2cfc6d00-d22a-11e8-8e6b-ef99b1a51aff.png" width="24%" alt="PUT(update): kvs=cannyls(sync), datasize=100KB" title="PUT(update): kvs=cannyls(sync), datasize=100KB" />
 <img src="https://user-images.githubusercontent.com/181413/47069558-308ff400-d22a-11e8-9ed7-f2dc5167905c.png" width="24%" alt="PUT(update): kvs=xfs, datasize=100KB" title="PUT(update): kvs=xfs, datasize=100KB"/>
 <img src="https://user-images.githubusercontent.com/181413/47069567-34237b00-d22a-11e8-80d2-f9cb62fea59c.png" width="24%" alt="PUT(update): kvs=rocksdb, datasize=100KB" title="PUT(update): kvs=rocksdb, datasize=100KB"/>
 
-#### データサイズ=1MB
+#### データサイズ: 1MB
 
-| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+| KVS | スループット | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
-| cannyls | 222.293 | 0.004191 |  0.014692 |  0.035776 |
+| cannyls | **222.293** | **0.004191** |  **0.014692** |  **0.035776** |
 | cannyls(sync) | 163.345 | 0.006310 | 0.019325 | 0.522372 |
 | xfs     | 21.004 | 0.043746 |  0.097234 |  2.283350 |
 | rocksdb |  4.751 | 0.194194 | 0.468607 | 0.470332 |
@@ -169,48 +175,48 @@ rocksdbはDBのサイズが増加するにつれて性能が劣化し、また�
 <img src="https://user-images.githubusercontent.com/181413/47069654-68973700-d22a-11e8-9c71-3de1e3337e12.png" width="24%" alt="PUT(update): kvs=xfs, datasize=1MB" title="PUT(update): kvs=xfs, datasize=1MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069660-6b922780-d22a-11e8-9df7-d3ced61fa6ae.png" width="24%" alt="PUT(update): kvs=cannyls, datasize=1MB" title="PUT(update): kvs=rocksdb, datasize=1MB" />
 
-#### データサイズ=10MB
+#### データサイズ: 10MB
 
-| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+| KVS | スループット | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
-| cannyls | 36.206 | 0.010537 |  0.072840 |  0.081998 |
-| cannyls(sync) | 33.478 | 0.022547 | 0.077606 | 0.109275 |
-| xfs     | 8.712 | 0.114569 |  0.327141 |  0.558513 |
-| rocksdb |  0.351 | 2.065413 | 14.258073 | 27.805194 |
+| cannyls | **362.061** | **0.010537** |  **0.072840** |  **0.081998** |
+| cannyls(sync) | 334.785 | 0.022547 | 0.077606 | 0.109275 |
+| xfs     | 87.121 | 0.114569 |  0.327141 |  0.558513 |
+| rocksdb |  3.513 | 2.065413 | 14.258073 | 27.805194 |
 
 <img src="https://user-images.githubusercontent.com/181413/47069709-94b2b800-d22a-11e8-87fd-a41bc92e1f64.png" width="24%" alt="PUT(update): kvs=cannyls, datasize=10MB" title="PUT(update): kvs=cannyls, datasize=10MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069712-97ada880-d22a-11e8-8268-aa1d1b190250.png" width="24%" alt="PUT(update): kvs=cannyls(sync), datasize=10MB" title="PUT(update): kvs=cannyls(sync), datasize=10MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069716-9b412f80-d22a-11e8-977e-6f48cffff29d.png" width="24%" alt="PUT(update): kvs=xfs, datasize=10MB" title="PUT(update): kvs=xfs, datasize=10MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069721-9da38980-d22a-11e8-9351-c963a88ff73b.png" width="24%" alt="PUT(update): kvs=cannyls, datasize=10MB" title="PUT(update): kvs=rocksdb, datasize=10MB" />
 
-### GET
+### 操作: GET
 
-NOTE: 全体の1%に対して無作為にGETを発行
+TODO
 
 TODO: 結果概要
 
 TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサイズを増やしたらまた性能が変化しそう。cannylsはそもそもダイレクトI/Oを使用していないので、その辺りの影響は受けない。TODO: ページキャッシュの影響を確かめるためにrocksdbで同じベンチマークを二回流してみて二回目が最初から早くなること確認する)
 
-#### データサイズ=100KB
+#### データサイズ: 100KB
 
-| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+| KVS | スループット | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
-| cannyls | 101.547 |   0.009848|  0.015516|  0.072573 |
-| cannyls(sync) | 104.151 | 0.009563 | 0.015115 | 0.192162 |
-|     xfs | 32.009 | 0.025806 |  0.060545 |  4.122876 |
-| rocksdb | 24.298| 0.018690 |  0.849928 | 3.852956 |
+| cannyls | 9.916 |   0.009848|  0.015516|  **0.072573** |
+| cannyls(sync) | **10.170** | **0.009563** | **0.015115** | 0.192162 |
+|     xfs | 3.125 | 0.025806 |  0.060545 |  4.122876 |
+| rocksdb | 2.372| 0.018690 |  0.849928 | 3.852956 |
 
 <img src="https://user-images.githubusercontent.com/181413/47069810-d7749000-d22a-11e8-8dca-7e75912e8f30.png" width="24%" alt="GET: kvs=cannyls, datasize=100KB" title="GET: kvs=cannyls, datasize=100KB" />
 <img src="https://user-images.githubusercontent.com/181413/47069821-dba0ad80-d22a-11e8-8c9a-8cd757c08fd9.png" width="24%" alt="GET: kvs=cannyls(sync), datasize=100KB" title="GET: kvs=cannyls(sync), datasize=100KB" />
 <img src="https://user-images.githubusercontent.com/181413/47069826-de9b9e00-d22a-11e8-8c57-e72db0b3d505.png" width="24%" alt="GET: kvs=xfs, datasize=100KB" title="GET: kvs=xfs, datasize=100KB"/>
 <img src="https://user-images.githubusercontent.com/181413/47069838-e22f2500-d22a-11e8-9758-4c5d5e24ef62.png" width="24%" alt="GET: kvs=rocksdb, datasize=100KB" title="GET: kvs=rocksdb, datasize=100KB"/>
 
-#### データサイズ=1MB
+#### データサイズ: 1MB
 
-| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+| KVS | スループット | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
-| cannyls | 63.331 | 0.015778 |  0.021745 |  0.040909 |
-| cannyls(sync) | 63.949 | 0.015586 | 0.021668 | 0.095330 |
+| cannyls | **63.331** | 0.015778 |  0.021745 |  **0.040909** |
+| cannyls(sync) | 63.949 | **0.015586** | **0.021668** | 0.095330 |
 |     xfs | 19.033 | 0.048192 |  0.082145 |  2.594533 |
 | rocksdb |  3.142 | 0.056083 |  2.198023 |  4.455123 |
 
@@ -219,56 +225,61 @@ TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサ�
 <img src="https://user-images.githubusercontent.com/181413/47069917-10ad0000-d22b-11e8-850d-af16985ad809.png" width="24%" alt="GET: kvs=xfs, datasize=1MB" title="GET: kvs=xfs, datasize=1MB"/>
 <img src="https://user-images.githubusercontent.com/181413/47069925-1571b400-d22b-11e8-9502-a17ddb0c519c.png" width="24%" alt="GET: kvs=rocksdb, datasize=1MB" title="GET: kvs=rocksdb, datasize=1MB"/>
 
-#### データサイズ=10MB
+#### データサイズ: 10MB
 
-| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+| KVS | スループット | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
-| cannyls | 13.734 | 0.072592 |  0.083659 |  0.098612 |
-| cannyls(sync) | 14.248 | 0.069988 | 0.081944 | 0.094999 |
-|     xfs |  5.759 | 0.167162 |  0.269709 |  1.045060 |
-| rocksdb |  1.107 | 0.858279 |  2.338944 |  2.997740 |
+| cannyls | 137.349 | 0.072592 |  0.083659 |  0.098612 |
+| cannyls(sync) | **142.484** | **0.069988** | **0.081944** | **0.094999** |
+|     xfs |  57.596 | 0.167162 |  0.269709 |  1.045060 |
+| rocksdb |  11.070 | 0.858279 |  2.338944 |  2.997740 |
 
 <img src="https://user-images.githubusercontent.com/181413/47069975-36d2a000-d22b-11e8-877f-70d5316990b8.png" width="24%" alt="GET: kvs=cannyls, datasize=10MB" title="GET: kvs=cannyls, datasize=10MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069980-3afebd80-d22b-11e8-89c6-81523154d67e.png" width="24%" alt="GET: kvs=cannyls(sync), datasize=10MB" title="GET: kvs=cannyls(sync), datasize=10MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069986-3df9ae00-d22b-11e8-9ee7-d382cb45b60b.png" width="24%" alt="GET: kvs=xfs, datasize=10MB" title="GET: kvs=xfs, datasize=10MB"/>
 <img src="https://user-images.githubusercontent.com/181413/47069993-418d3500-d22b-11e8-8ecd-d13d3a5ff2c5.png" width="24%" alt="GET: kvs=rocksdb, datasize=10MB" title="GET: kvs=rocksdb, datasize=10MB"/>
 
-### DELETE
+### 操作: DELETE
 
-#### データサイズ=100KB
+TODO
+
+#### データサイズ: 100KB
 
 | KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
 | cannyls | 5,838.170 | 0.000169 |  0.000181 |  0.030402 |
 | cannyls(sync) | 4,810.811 | 0.000169 | 0.000355 | 0.136506 |
 |     xfs |  38.753 | 0.018704 |  0.061354 |  3.680779 |
-| rocksdb | 118,899.689 | 0.000008 |  0.000015 |  0.001429 |
+| rocksdb | **118,899.689** | **0.000008** |  **0.000015** |  **0.001429** |
 
-#### データサイズ=1MB
+TODO: 100usポーリングについての注釈
+
+#### データサイズ: 1MB
 
 | KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
 | cannyls | 5,854.403 | 0.000169 |  0.000181 |  0.000651 |
 | cannyls(sync) | 4,847.301 | 0.000167 | 0.000340 | 0.029850 |
 |     xfs |  34.177 | 0.026111 |  0.061702 |  2.431488 |
-| rocksdb | 308,862.363 | 0.000003 |  0.000005 |  0.000527 |
+| rocksdb | **308,862.363** | **0.000003** |  **0.000005** |  **0.000527** |
 
-#### データサイズ=10MB
+#### データサイズ: 10MB
 
 | KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
 | cannyls | 5,824.257 | 0.000168 |  0.000186 |  0.000887 |
-| cannyls(sync) | 4,971.541 | 0.000168 | 0.000487 | 0.000502 |
+| cannyls(sync) | 4,971.541 | 0.000168 | 0.000487 | **0.000502** |
 |     xfs |  44.313 | 0.020823 |  0.063784 |  0.098553 |
-| rocksdb | 95,195.420 | 0.000006 |  0.000015 |  0.001647 |
+| rocksdb | **95,195.420** | **0.000006** |  **0.000015** |  0.001647 |
 
-### LOAD
+### 操作: LOAD
 
 起動に要した時間。
 
 - ページキャッシュは事前にクリア
 - xfsは実質何もしない場合の参考値扱い
 - timeコマンドで計測
+- TODO: rocksdbにページキャッシュ有り版を追加
 
 | KVS | データサイズ | 起動時間 |
 |-----|-----------:|--------:|
@@ -285,7 +296,7 @@ TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサ�
 | rocksdb | 1 MB | 178.919 |
 | rocksdb | 10 MB | 112.335 |
 
-結果総評
+さいごに
 -------
 
 個々の測定結果を見てみると必ずしもCannyLSが全てにおいて一番優れていた訳ではないが、CannyLSが目指している「安定した低レイテンシの提供」という点においては、現時点でもそれなりに達成できていることは示せたのではないかと思う。
