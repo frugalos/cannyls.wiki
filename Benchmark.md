@@ -92,9 +92,9 @@ $ ekvsb plot png put.100kb.png --title "PUT(new): kvs=${KVS名}, datasize=100KB"
 
 | KVS | スループット(MB/秒) | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
-| cannyls | 249.235 |   0.000358 |  0.001475 |  1.261304 |
-| cannyls(sync) | 137.087 | 0.000519 | 0.005121 | 1.189983 |
-|     xfs | 9.367 | 0.000125 |  0.210620 |  9.309418 |
+| cannyls | **249.235** |   0.000358 |  **0.001475** |  1.261304 |
+| cannyls(sync) | 137.087 | 0.000519 | 0.005121 | **1.189983** |
+|     xfs | 9.367 | **0.000125** |  0.210620 |  9.309418 |
 | rocksdb | 2.295 | 0.029796 |  0.259761 | 703.077684 |
 
 <img src="https://user-images.githubusercontent.com/181413/47069123-1acdff00-d229-11e8-971c-27dc0a504b24.png" width="24%" alt="PUT(new): kvs=cannyls, datasize=100KB" title="PUT(new): kvs=cannyls, datasize=100KB" />
@@ -102,7 +102,8 @@ $ ekvsb plot png put.100kb.png --title "PUT(new): kvs=${KVS名}, datasize=100KB"
 <img src="https://user-images.githubusercontent.com/181413/47069163-2d483880-d229-11e8-817a-1afea485f84e.png" width="24%" alt="PUT(new): kvs=xfs, datasize=100KB" title="PUT(new): kvs=xfs, datasize=100KB"/>
 <img src="https://user-images.githubusercontent.com/181413/47069155-28838480-d229-11e8-812d-10f69bf5a98f.png" width="24%" alt="PUT(new): kvs=rocksdb, datasize=100KB" title="PUT(new): kvs=rocksdb, datasize=100KB"/>
 
-レイテンシの中央値に関してはxfsが一番小さな値を示しているが、レイテンシの安定性や
+レイテンシの中央値に関してはxfsが一番小さいが、それ以外ではcannylsが良好な結果を示していた。
+rocksdbはDBのサイズが増加するにつれて性能が劣化し、またレイテンシのバラつきもかなり大きなものとなっていた。
 
 #### データサイズ=1MB
 
