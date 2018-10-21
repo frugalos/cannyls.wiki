@@ -79,7 +79,7 @@ CannyLSが主眼に置いている「大容量HDD上でのランダムアクセ�
 
 測定および結果生成コマンド(データサイズが100KBの場合):
 ```console
-$ ekvsb workload PUT --count 10000000 --key-size 16 --value-size 100KiB --seed 'foo' > workload.put.100kb.json
+$ ekvsb workload PUT --count 10000000 --key-size 16 --value-size 100KiB --seed foo > workload.put.100kb.json
 $ ${対象KVS用の測定コマンド} < workload.put.100kb.json > result.put.100kb.json
 $ ekvsb summary < result.put.100kb.json
 $ ekvsb plot png put.100kb.png --title "PUT(new): kvs=${KVS名}, datasize=100KB" --y-max 5 < result.put.100kb.json
@@ -89,9 +89,9 @@ $ ekvsb plot png put.100kb.png --title "PUT(new): kvs=${KVS名}, datasize=100KB"
 
 TODO: 所要時間を結果に追加 (データサイズを変えた場合の性能変化が分かりやすいように)
 
-| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+| KVS | スループット | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
-| cannyls | 2,552.173 |   0.000358 |  0.001475 |  1.261304 |
+| cannyls | 249.235 MB/sec |   0.000358 |  0.001475 |  1.261304 |
 | cannyls(sync) | 1,403.774 | 0.000519 | 0.005121 | 1.189983 |
 |     xfs | 95.922 | 0.000125 |  0.210620 |  9.309418 |
 | rocksdb | 23.505 | 0.029796 |  0.259761 | 703.077684 |
