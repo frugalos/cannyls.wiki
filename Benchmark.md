@@ -71,9 +71,12 @@ CannyLSが主眼に置いている「大容量HDD上でのランダムアクセ�
 測定結果
 -------
 
-各操作のレイテンシの測定結果。
-結果の掲載順序は全て`cannyls, cannyls(sync), xfs, rocksdb`となっている。
-また、掲載されている想定結果(レイテンシ)の図に関しては、全てY軸の上限が五秒で統一されている。
+各操作の性能測定結果:
+- レイテンシの単位は秒
+- PUTおよびGETに関しては「秒間に処理されたデータ量(MB/秒)」を示す**スループット**のカラムの存在
+- DELETEに関しては「秒間に処理された操作数」を示す**秒間処理数**のカラムが存在
+- 図の掲載順は左から`cannyls, cannyls(sync), xfs, rocksdb`
+- 図のY軸(レイテンシ)の上限は五秒で固定
 
 ### 操作: PUT(新規)
 
@@ -89,12 +92,12 @@ $ ekvsb plot png put.100kb.png --title "PUT(new): kvs=${KVS名}, datasize=100KB"
 
 TODO: 所要時間を結果に追加 (データサイズを変えた場合の性能変化が分かりやすいように)
 
-| KVS | スループット(MB/sec) | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+| KVS | スループット(MB/秒) | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
 | cannyls | 249.235 |   0.000358 |  0.001475 |  1.261304 |
-| cannyls(sync) | 1,403.774 | 0.000519 | 0.005121 | 1.189983 |
-|     xfs | 95.922 | 0.000125 |  0.210620 |  9.309418 |
-| rocksdb | 23.505 | 0.029796 |  0.259761 | 703.077684 |
+| cannyls(sync) | 137.087 | 0.000519 | 0.005121 | 1.189983 |
+|     xfs | 9.367 | 0.000125 |  0.210620 |  9.309418 |
+| rocksdb | 2.295 | 0.029796 |  0.259761 | 703.077684 |
 
 <img src="https://user-images.githubusercontent.com/181413/47069123-1acdff00-d229-11e8-971c-27dc0a504b24.png" width="24%" alt="PUT(new): kvs=cannyls, datasize=100KB" title="PUT(new): kvs=cannyls, datasize=100KB" />
 <img src="https://user-images.githubusercontent.com/181413/47069147-24576700-d229-11e8-9860-4498e68c1452.png" width="24%" alt="PUT(new): kvs=cannyls(sync), datasize=100KB" title="PUT(new): kvs=cannyls(sync), datasize=100KB" />
