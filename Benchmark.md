@@ -42,11 +42,11 @@ CannyLSが主眼に置いている「大容量HDD上でのランダムアクセ�
 以下の四つの組み込みKSV(ではないものもあるが）に対して、測定を実施する:
 - cannyls:
   - CannyLSのデフォルトパラメータを使用したもの (https://crates.io/crates/cannyls/0.9.0)
-  - 測定コマンド: `ekvsb run cannyls ...`
+  - 測定コマンド: `ekvsb run cannyls --capacity 2048GiB /path/to/lusf-file`
 - cannyls(sync):
   - CannyLSの[[ジャーナルメモリバッファ|Journal Memory Buffer]]を無効にしたもの
   - プロセスクラッシュ時の整合性保証は最大化されるが、その分性能は劣化する
-  - 測定コマンド: `ekvsb run cannyls --journal-sync-interval 0 ...`
+  - 測定コマンド: `ekvsb run cannyls --capacity 2048GiB --journal-sync-interval 0 /path/to/lusf-file`
 - xfs:
   - xfsフォーマットのファイルシステムをKVS的に利用したもの
   - 具体的には、以下のように利用している:
@@ -54,12 +54,12 @@ CannyLSが主眼に置いている「大容量HDD上でのランダムアクセ�
     - 単一ディレクトリ内の大量のファイルが作成されることを避けるために、キーのハッシュの上位三バイトを用いて、以下のようなパスを生成している
       - `{ハッシュの一バイト目}/{ハッシュの二バイト目}/{ハッシュの三バイト目}/{キー名}`
   - xfsがフォーマットとして選択された強い理由はない（たまたま測定環境がxfsだったため）
-  - 測定コマンド: `ekvsb run builtin::fs ...`
+  - 測定コマンド: `ekvsb run builtin::fs /path/to/root-dir/`
 - rocksdb:
   - LevelDBから派生したFacebookが開発している組み込みKVS (https://crates.io/crates/rocksdb/0.10.1
 )
   - Rustバインディングの[デフォルトパラメータ](https://docs.rs/rocksdb/0.10.1/rocksdb/struct.Options.html)を使用して計測
-  - 測定コマンド: `ekvsb run rocksdb ...`
+  - 測定コマンド: `ekvsb run rocksdb /path/to/root-dir/`
 
 ### 注意
 
@@ -77,15 +77,15 @@ CannyLSが主眼に置いている「大容量HDD上でのランダムアクセ�
 
 ### 操作: PUT(新規)
 
-TODO: 結果概要をここに書く
-- レイテンシの中央値は`xfs`が一番
-- スループットが高く、レイテンシの安定性があるのは`cannyls`
-- `rocksdb`は...
-- `xfs`は、データサイズが大きくなるほど、性能効率が上がっている (ディレクトリやファイル作成のオーバーヘッド？)
+測定および結果生成コマンド(データサイズが100KBの場合):
+```console
+$ ekvsb workload PUT --count 10000000 --key-size 16 --value-size 100KiB --seed 'foo' > workload.put.100kb.json
+$ ${対象KVS用の測定コマンド} < workload.put.100kb.json > result.put.100kb.json
+$ ekvsb summary < result.put.100kb.json
+$ ekvsb plot png put.100kb.png --title "PUT(new): kvs=${KVS名}, datasize=100KB" --y-max 5 < result.put.100kb.json
+```
 
-`cannyls(sync)`の場合の性能に関しては...を参照のこと
-
-#### データサイズ=100KB
+#### データサイズ: 100KB
 
 TODO: 所要時間を結果に追加 (データサイズを変えた場合の性能変化が分かりやすいように)
 
@@ -96,10 +96,10 @@ TODO: 所要時間を結果に追加 (データサイズを変えた場合の性
 |     xfs | 95.922 | 0.000125 |  0.210620 |  9.309418 |
 | rocksdb | 23.505 | 0.029796 |  0.259761 | 703.077684 |
 
-<img src="https://user-images.githubusercontent.com/181413/47069123-1acdff00-d229-11e8-971c-27dc0a504b24.png" width="25%" alt="PUT(new): kvs=cannyls, datasize=100KB" title="PUT(new): kvs=cannyls, datasize=100KB" />
-<img src="https://user-images.githubusercontent.com/181413/47069147-24576700-d229-11e8-9860-4498e68c1452.png" width="25%" alt="PUT(new): kvs=cannyls(sync), datasize=100KB" title="PUT(new): kvs=cannyls(sync), datasize=100KB" />
-<img src="https://user-images.githubusercontent.com/181413/47069163-2d483880-d229-11e8-817a-1afea485f84e.png" width="25%" alt="PUT(new): kvs=xfs, datasize=100KB" title="PUT(new): kvs=xfs, datasize=100KB"/>
-<img src="https://user-images.githubusercontent.com/181413/47069155-28838480-d229-11e8-812d-10f69bf5a98f.png" width="25%" alt="PUT(new): kvs=rocksdb, datasize=100KB" title="PUT(new): kvs=rocksdb, datasize=100KB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069123-1acdff00-d229-11e8-971c-27dc0a504b24.png" width="24%" alt="PUT(new): kvs=cannyls, datasize=100KB" title="PUT(new): kvs=cannyls, datasize=100KB" />
+<img src="https://user-images.githubusercontent.com/181413/47069147-24576700-d229-11e8-9860-4498e68c1452.png" width="24%" alt="PUT(new): kvs=cannyls(sync), datasize=100KB" title="PUT(new): kvs=cannyls(sync), datasize=100KB" />
+<img src="https://user-images.githubusercontent.com/181413/47069163-2d483880-d229-11e8-817a-1afea485f84e.png" width="24%" alt="PUT(new): kvs=xfs, datasize=100KB" title="PUT(new): kvs=xfs, datasize=100KB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069155-28838480-d229-11e8-812d-10f69bf5a98f.png" width="24%" alt="PUT(new): kvs=rocksdb, datasize=100KB" title="PUT(new): kvs=rocksdb, datasize=100KB"/>
 
 #### データサイズ=1MB
 
