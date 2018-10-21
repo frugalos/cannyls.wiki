@@ -105,13 +105,13 @@ $ ekvsb plot png put.100kb.png --title "PUT(new): kvs=${KVS名}, datasize=100KB"
 レイテンシの中央値に関してはxfsが一番小さいが、それ以外ではcannylsが良好な結果を示していた。
 rocksdbはDBのサイズが増加するにつれて性能が劣化し、またレイテンシのバラつきもかなり大きなものとなっていた。
 
-#### データサイズ=1MB
+#### データサイズ: 1MB
 
-| KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
+| KVS | スループット(MB/秒) | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
-| cannyls | 217.070 |   0.004342 |  0.012747 |  1.591087 |
-| cannyls(sync) | 142.533 | 0.006241 | 0.022470 | 1.369462 |
-| xfs     | 54.699 | 0.000699 |  0.473626 |  2.605536 |
+| cannyls | **217.070** |   0.004342 |  **0.012747** |  1.591087 |
+| cannyls(sync) | 142.533 | 0.006241 | 0.022470 | **1.369462** |
+| xfs     | 54.699 | **0.000699** |  0.473626 |  2.605536 |
 | rocksdb |  2.954 | 0.235579 |  1.956971 | 960.785539 |
 
 <img src="https://user-images.githubusercontent.com/181413/47069326-94fe8380-d229-11e8-90e9-0a38caee72bf.png" width="24%" alt="PUT(new): kvs=cannyls, datasize=1MB" title="PUT(new): kvs=cannyls, datasize=1MB" />
@@ -119,19 +119,23 @@ rocksdbはDBのサイズが増加するにつれて性能が劣化し、また�
 <img src="https://user-images.githubusercontent.com/181413/47069346-a051af00-d229-11e8-9263-b73b44dc1f6a.png" width="24%" alt="PUT(new): kvs=xfs, datasize=1MB" title="PUT(new): kvs=xfs, datasize=1MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069357-a5aef980-d229-11e8-87e9-1ac7219f89b4.png" width="24%" alt="PUT(new): kvs=cannyls, datasize=1MB" title="PUT(new): kvs=rocksdb, datasize=1MB" />
 
-#### データサイズ=10MB
+全体的な傾向はデータサイズが100KBの時と同様だが、xfsのスループットに関しては今回の方が格段に向上している。
+
+#### データサイズ: 10MB
 
 | KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
 |--------|----------:|---------------:|-----------------:|---------------:|
-| cannyls | 22.439 | 0.043889 |  0.075065 |  0.498525 |
-| cannyls(sync) | 22.454 | 0.043010 | 0.084834 | 1.663457 |
-| xfs     | 13.480 | 0.006345 |  1.256966 |  2.484090 |
-| rocksdb |  0.403 | 1.733949 | 11.826268 | 790.836380 |
+| cannyls | 224.392 | 0.043889 |  **0.075065** |  **0.498525** |
+| cannyls(sync) | **224.540** | 0.043010 | 0.084834 | 1.663457 |
+| xfs     | 134.809 | **0.006345** |  1.256966 |  2.484090 |
+| rocksdb |  4.037 | 1.733949 | 11.826268 | 790.836380 |
 
 <img src="https://user-images.githubusercontent.com/181413/47069451-dee76980-d229-11e8-8e2f-f54e7d6dd03b.png" width="24%" alt="PUT(new): kvs=cannyls, datasize=10MB" title="PUT(new): kvs=cannyls, datasize=10MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069452-e27af080-d229-11e8-91f9-5f6807477471.png" width="24%" alt="PUT(new): kvs=cannyls(sync), datasize=10MB" title="PUT(new): kvs=cannyls(sync), datasize=10MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069463-e6a70e00-d229-11e8-95a2-432f9df7db19.png" width="24%" alt="PUT(new): kvs=xfs, datasize=10MB" title="PUT(new): kvs=xfs, datasize=10MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069465-ea3a9500-d229-11e8-8714-5a1240667e2c.png" width="24%" alt="PUT(new): kvs=cannyls, datasize=10MB" title="PUT(new): kvs=rocksdb, datasize=10MB" />
+
+全体的な傾向はデータサイズが1MBの時と似ているが、xfsのスループットが今回も向上しているのと、cannylsのジャーナルバッファ有無での性能差がほぼなくなっているのが特徴。
 
 ### PUT (更新)
 
