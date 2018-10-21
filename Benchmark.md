@@ -141,7 +141,7 @@ rocksdbはDBのサイズが増加するにつれて性能が劣化し、また�
 
 測定および結果生成コマンド(データサイズが100KBの場合):
 ```console
-$ TODO: ekvsb workload PUT --count 10000000 --key-size 16 --value-size 100KiB --seed foo > workload.update.100kb.json
+$ ekvsb workload PUT --count 100000 --population-size 10000000 --shuffle qux --key-size 16 --seed foo --value-size 100KiB > workload.update.100kb.json
 $ ${対象KVS用の測定コマンド} < workload.update.100kb.json > result.update.100kb.json
 $ ekvsb summary < result.update.100kb.json
 $ ekvsb plot png update.100kb.png --title "PUT(update): kvs=${KVS名}, datasize=100KB" --y-max 5 < result.update.100kb.json
@@ -161,6 +161,9 @@ $ ekvsb plot png update.100kb.png --title "PUT(update): kvs=${KVS名}, datasize=
 <img src="https://user-images.githubusercontent.com/181413/47069558-308ff400-d22a-11e8-9ed7-f2dc5167905c.png" width="24%" alt="PUT(update): kvs=xfs, datasize=100KB" title="PUT(update): kvs=xfs, datasize=100KB"/>
 <img src="https://user-images.githubusercontent.com/181413/47069567-34237b00-d22a-11e8-80d2-f9cb62fea59c.png" width="24%" alt="PUT(update): kvs=rocksdb, datasize=100KB" title="PUT(update): kvs=rocksdb, datasize=100KB"/>
 
+新規PUTに比べるとスループットは大幅に下がっているが、それでもcannylsが一番レイテンシも小さく安定している。
+またrocksdbの性能が良くなっているのも特徴（件数を新規PUTと同様にすれば後半で傾向が変ってくる可能性もあるが未確認）。
+
 #### データサイズ: 1MB
 
 | KVS | スループット | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
@@ -175,6 +178,8 @@ $ ekvsb plot png update.100kb.png --title "PUT(update): kvs=${KVS名}, datasize=
 <img src="https://user-images.githubusercontent.com/181413/47069654-68973700-d22a-11e8-9c71-3de1e3337e12.png" width="24%" alt="PUT(update): kvs=xfs, datasize=1MB" title="PUT(update): kvs=xfs, datasize=1MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069660-6b922780-d22a-11e8-9df7-d3ced61fa6ae.png" width="24%" alt="PUT(update): kvs=cannyls, datasize=1MB" title="PUT(update): kvs=rocksdb, datasize=1MB" />
 
+データサイズが100KBの場合に比べて、全体的にスループットが向上する形となっている。ただしrocksdbだけは逆にスループットが下がっている。
+
 #### データサイズ: 10MB
 
 | KVS | スループット | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
@@ -188,6 +193,8 @@ $ ekvsb plot png update.100kb.png --title "PUT(update): kvs=${KVS名}, datasize=
 <img src="https://user-images.githubusercontent.com/181413/47069712-97ada880-d22a-11e8-8268-aa1d1b190250.png" width="24%" alt="PUT(update): kvs=cannyls(sync), datasize=10MB" title="PUT(update): kvs=cannyls(sync), datasize=10MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069716-9b412f80-d22a-11e8-977e-6f48cffff29d.png" width="24%" alt="PUT(update): kvs=xfs, datasize=10MB" title="PUT(update): kvs=xfs, datasize=10MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069721-9da38980-d22a-11e8-9351-c963a88ff73b.png" width="24%" alt="PUT(update): kvs=cannyls, datasize=10MB" title="PUT(update): kvs=rocksdb, datasize=10MB" />
+
+一つ前の結果と同様に、データサイズが大きくなったことで全体的にスループットは向上しているが、rocksdbだけは大幅に性能が落ちている。
 
 ### 操作: GET
 
