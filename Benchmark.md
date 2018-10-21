@@ -110,10 +110,10 @@ TODO: 所要時間を結果に追加 (データサイズを変えた場合の性
 | xfs     | 54.699 | 0.000699 |  0.473626 |  2.605536 |
 | rocksdb |  2.954 | 0.235579 |  1.956971 | 960.785539 |
 
-<img src="https://user-images.githubusercontent.com/181413/47069326-94fe8380-d229-11e8-90e9-0a38caee72bf.png" width="160px" alt="PUT(new): kvs=cannyls, datasize=1MB" title="PUT(new): kvs=cannyls, datasize=1MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069337-9a5bce00-d229-11e8-8fe4-adf2f27dcdc0.png" width="160px" alt="PUT(new): kvs=cannyls(sync), datasize=1MB" title="PUT(new): kvs=cannyls(sync), datasize=1MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069346-a051af00-d229-11e8-9263-b73b44dc1f6a.png" width="160px" alt="PUT(new): kvs=xfs, datasize=1MB" title="PUT(new): kvs=xfs, datasize=1MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069357-a5aef980-d229-11e8-87e9-1ac7219f89b4.png" width="160px" alt="PUT(new): kvs=cannyls, datasize=1MB" title="PUT(new): kvs=rocksdb, datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069326-94fe8380-d229-11e8-90e9-0a38caee72bf.png" width="24%" alt="PUT(new): kvs=cannyls, datasize=1MB" title="PUT(new): kvs=cannyls, datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069337-9a5bce00-d229-11e8-8fe4-adf2f27dcdc0.png" width="24%" alt="PUT(new): kvs=cannyls(sync), datasize=1MB" title="PUT(new): kvs=cannyls(sync), datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069346-a051af00-d229-11e8-9263-b73b44dc1f6a.png" width="24%" alt="PUT(new): kvs=xfs, datasize=1MB" title="PUT(new): kvs=xfs, datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069357-a5aef980-d229-11e8-87e9-1ac7219f89b4.png" width="24%" alt="PUT(new): kvs=cannyls, datasize=1MB" title="PUT(new): kvs=rocksdb, datasize=1MB" />
 
 #### データサイズ=10MB
 
@@ -124,10 +124,10 @@ TODO: 所要時間を結果に追加 (データサイズを変えた場合の性
 | xfs     | 13.480 | 0.006345 |  1.256966 |  2.484090 |
 | rocksdb |  0.403 | 1.733949 | 11.826268 | 790.836380 |
 
-<img src="https://user-images.githubusercontent.com/181413/47069451-dee76980-d229-11e8-8e2f-f54e7d6dd03b.png" width="160px" alt="PUT(new): kvs=cannyls, datasize=10MB" title="PUT(new): kvs=cannyls, datasize=10MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069452-e27af080-d229-11e8-91f9-5f6807477471.png" width="160px" alt="PUT(new): kvs=cannyls(sync), datasize=10MB" title="PUT(new): kvs=cannyls(sync), datasize=10MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069463-e6a70e00-d229-11e8-95a2-432f9df7db19.png" width="160px" alt="PUT(new): kvs=xfs, datasize=10MB" title="PUT(new): kvs=xfs, datasize=10MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069465-ea3a9500-d229-11e8-8714-5a1240667e2c.png" width="160px" alt="PUT(new): kvs=cannyls, datasize=10MB" title="PUT(new): kvs=rocksdb, datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069451-dee76980-d229-11e8-8e2f-f54e7d6dd03b.png" width="24%" alt="PUT(new): kvs=cannyls, datasize=10MB" title="PUT(new): kvs=cannyls, datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069452-e27af080-d229-11e8-91f9-5f6807477471.png" width="24%" alt="PUT(new): kvs=cannyls(sync), datasize=10MB" title="PUT(new): kvs=cannyls(sync), datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069463-e6a70e00-d229-11e8-95a2-432f9df7db19.png" width="24%" alt="PUT(new): kvs=xfs, datasize=10MB" title="PUT(new): kvs=xfs, datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069465-ea3a9500-d229-11e8-8714-5a1240667e2c.png" width="24%" alt="PUT(new): kvs=cannyls, datasize=10MB" title="PUT(new): kvs=rocksdb, datasize=10MB" />
 
 ### PUT (更新)
 
@@ -142,10 +142,10 @@ TODO: 所要時間を結果に追加 (データサイズを変えた場合の性
 | xfs     | 27.567 | 0.031768 |  0.075660 |  3.659143 |
 | rocksdb |  98.944 | 0.010346 | 0.037739 | 0.182336 |
 
-<img src="https://user-images.githubusercontent.com/181413/47069545-279f2280-d22a-11e8-96f3-33a2bf2fe071.png" width="160px" alt="PUT(update): kvs=cannyls, datasize=100KB" title="PUT(update): kvs=cannyls, datasize=100KB" />
-<img src="https://user-images.githubusercontent.com/181413/47069549-2cfc6d00-d22a-11e8-8e6b-ef99b1a51aff.png" width="160px" alt="PUT(update): kvs=cannyls(sync), datasize=100KB" title="PUT(update): kvs=cannyls(sync), datasize=100KB" />
-<img src="https://user-images.githubusercontent.com/181413/47069558-308ff400-d22a-11e8-9ed7-f2dc5167905c.png" width="160px" alt="PUT(update): kvs=xfs, datasize=100KB" title="PUT(update): kvs=xfs, datasize=100KB"/>
-<img src="https://user-images.githubusercontent.com/181413/47069567-34237b00-d22a-11e8-80d2-f9cb62fea59c.png" width="160px" alt="PUT(update): kvs=rocksdb, datasize=100KB" title="PUT(update): kvs=rocksdb, datasize=100KB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069545-279f2280-d22a-11e8-96f3-33a2bf2fe071.png" width="24%" alt="PUT(update): kvs=cannyls, datasize=100KB" title="PUT(update): kvs=cannyls, datasize=100KB" />
+<img src="https://user-images.githubusercontent.com/181413/47069549-2cfc6d00-d22a-11e8-8e6b-ef99b1a51aff.png" width="24%" alt="PUT(update): kvs=cannyls(sync), datasize=100KB" title="PUT(update): kvs=cannyls(sync), datasize=100KB" />
+<img src="https://user-images.githubusercontent.com/181413/47069558-308ff400-d22a-11e8-9ed7-f2dc5167905c.png" width="24%" alt="PUT(update): kvs=xfs, datasize=100KB" title="PUT(update): kvs=xfs, datasize=100KB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069567-34237b00-d22a-11e8-80d2-f9cb62fea59c.png" width="24%" alt="PUT(update): kvs=rocksdb, datasize=100KB" title="PUT(update): kvs=rocksdb, datasize=100KB"/>
 
 #### データサイズ=1MB
 
@@ -156,10 +156,10 @@ TODO: 所要時間を結果に追加 (データサイズを変えた場合の性
 | xfs     | 21.004 | 0.043746 |  0.097234 |  2.283350 |
 | rocksdb |  4.751 | 0.194194 | 0.468607 | 0.470332 |
 
-<img src="https://user-images.githubusercontent.com/181413/47069620-57e6c100-d22a-11e8-9973-dbbcdafe9769.png" width="160px" alt="PUT(update): kvs=cannyls, datasize=1MB" title="PUT(update): kvs=cannyls, datasize=1MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069644-6503b000-d22a-11e8-8658-f51cb93cec35.png" width="160px" alt="PUT(update): kvs=cannyls(sync), datasize=1MB" title="PUT(update): kvs=cannyls(sync), datasize=1MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069654-68973700-d22a-11e8-9c71-3de1e3337e12.png" width="160px" alt="PUT(update): kvs=xfs, datasize=1MB" title="PUT(update): kvs=xfs, datasize=1MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069660-6b922780-d22a-11e8-9df7-d3ced61fa6ae.png" width="160px" alt="PUT(update): kvs=cannyls, datasize=1MB" title="PUT(update): kvs=rocksdb, datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069620-57e6c100-d22a-11e8-9973-dbbcdafe9769.png" width="24%" alt="PUT(update): kvs=cannyls, datasize=1MB" title="PUT(update): kvs=cannyls, datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069644-6503b000-d22a-11e8-8658-f51cb93cec35.png" width="24%" alt="PUT(update): kvs=cannyls(sync), datasize=1MB" title="PUT(update): kvs=cannyls(sync), datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069654-68973700-d22a-11e8-9c71-3de1e3337e12.png" width="24%" alt="PUT(update): kvs=xfs, datasize=1MB" title="PUT(update): kvs=xfs, datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069660-6b922780-d22a-11e8-9df7-d3ced61fa6ae.png" width="24%" alt="PUT(update): kvs=cannyls, datasize=1MB" title="PUT(update): kvs=rocksdb, datasize=1MB" />
 
 #### データサイズ=10MB
 
@@ -170,10 +170,10 @@ TODO: 所要時間を結果に追加 (データサイズを変えた場合の性
 | xfs     | 8.712 | 0.114569 |  0.327141 |  0.558513 |
 | rocksdb |  0.351 | 2.065413 | 14.258073 | 27.805194 |
 
-<img src="https://user-images.githubusercontent.com/181413/47069709-94b2b800-d22a-11e8-87fd-a41bc92e1f64.png" width="160px" alt="PUT(update): kvs=cannyls, datasize=10MB" title="PUT(update): kvs=cannyls, datasize=10MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069712-97ada880-d22a-11e8-8268-aa1d1b190250.png" width="160px" alt="PUT(update): kvs=cannyls(sync), datasize=10MB" title="PUT(update): kvs=cannyls(sync), datasize=10MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069716-9b412f80-d22a-11e8-977e-6f48cffff29d.png" width="160px" alt="PUT(update): kvs=xfs, datasize=10MB" title="PUT(update): kvs=xfs, datasize=10MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069721-9da38980-d22a-11e8-9351-c963a88ff73b.png" width="160px" alt="PUT(update): kvs=cannyls, datasize=10MB" title="PUT(update): kvs=rocksdb, datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069709-94b2b800-d22a-11e8-87fd-a41bc92e1f64.png" width="24%" alt="PUT(update): kvs=cannyls, datasize=10MB" title="PUT(update): kvs=cannyls, datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069712-97ada880-d22a-11e8-8268-aa1d1b190250.png" width="24%" alt="PUT(update): kvs=cannyls(sync), datasize=10MB" title="PUT(update): kvs=cannyls(sync), datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069716-9b412f80-d22a-11e8-977e-6f48cffff29d.png" width="24%" alt="PUT(update): kvs=xfs, datasize=10MB" title="PUT(update): kvs=xfs, datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069721-9da38980-d22a-11e8-9351-c963a88ff73b.png" width="24%" alt="PUT(update): kvs=cannyls, datasize=10MB" title="PUT(update): kvs=rocksdb, datasize=10MB" />
 
 ### GET
 
@@ -192,10 +192,10 @@ TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサ�
 |     xfs | 32.009 | 0.025806 |  0.060545 |  4.122876 |
 | rocksdb | 24.298| 0.018690 |  0.849928 | 3.852956 |
 
-<img src="https://user-images.githubusercontent.com/181413/47069810-d7749000-d22a-11e8-8dca-7e75912e8f30.png" width="160px" alt="GET: kvs=cannyls, datasize=100KB" title="GET: kvs=cannyls, datasize=100KB" />
-<img src="https://user-images.githubusercontent.com/181413/47069821-dba0ad80-d22a-11e8-8c9a-8cd757c08fd9.png" width="160px" alt="GET: kvs=cannyls(sync), datasize=100KB" title="GET: kvs=cannyls(sync), datasize=100KB" />
-<img src="https://user-images.githubusercontent.com/181413/47069826-de9b9e00-d22a-11e8-8c57-e72db0b3d505.png" width="160px" alt="GET: kvs=xfs, datasize=100KB" title="GET: kvs=xfs, datasize=100KB"/>
-<img src="https://user-images.githubusercontent.com/181413/47069838-e22f2500-d22a-11e8-9758-4c5d5e24ef62.png" width="160px" alt="GET: kvs=rocksdb, datasize=100KB" title="GET: kvs=rocksdb, datasize=100KB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069810-d7749000-d22a-11e8-8dca-7e75912e8f30.png" width="24%" alt="GET: kvs=cannyls, datasize=100KB" title="GET: kvs=cannyls, datasize=100KB" />
+<img src="https://user-images.githubusercontent.com/181413/47069821-dba0ad80-d22a-11e8-8c9a-8cd757c08fd9.png" width="24%" alt="GET: kvs=cannyls(sync), datasize=100KB" title="GET: kvs=cannyls(sync), datasize=100KB" />
+<img src="https://user-images.githubusercontent.com/181413/47069826-de9b9e00-d22a-11e8-8c57-e72db0b3d505.png" width="24%" alt="GET: kvs=xfs, datasize=100KB" title="GET: kvs=xfs, datasize=100KB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069838-e22f2500-d22a-11e8-9758-4c5d5e24ef62.png" width="24%" alt="GET: kvs=rocksdb, datasize=100KB" title="GET: kvs=rocksdb, datasize=100KB"/>
 
 #### データサイズ=1MB
 
@@ -206,10 +206,10 @@ TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサ�
 |     xfs | 19.033 | 0.048192 |  0.082145 |  2.594533 |
 | rocksdb |  3.142 | 0.056083 |  2.198023 |  4.455123 |
 
-<img src="https://user-images.githubusercontent.com/181413/47069902-07239800-d22b-11e8-91a8-e9c0d7b376c5.png" width="160px" alt="GET: kvs=cannyls, datasize=1MB" title="GET: kvs=cannyls, datasize=1MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069908-0b4fb580-d22b-11e8-83d1-78d882791d06.png" width="160px" alt="GET: kvs=cannyls(sync), datasize=1MB" title="GET: kvs=cannyls(sync), datasize=1MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069917-10ad0000-d22b-11e8-850d-af16985ad809.png" width="160px" alt="GET: kvs=xfs, datasize=1MB" title="GET: kvs=xfs, datasize=1MB"/>
-<img src="https://user-images.githubusercontent.com/181413/47069925-1571b400-d22b-11e8-9502-a17ddb0c519c.png" width="160px" alt="GET: kvs=rocksdb, datasize=1MB" title="GET: kvs=rocksdb, datasize=1MB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069902-07239800-d22b-11e8-91a8-e9c0d7b376c5.png" width="24%" alt="GET: kvs=cannyls, datasize=1MB" title="GET: kvs=cannyls, datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069908-0b4fb580-d22b-11e8-83d1-78d882791d06.png" width="24%" alt="GET: kvs=cannyls(sync), datasize=1MB" title="GET: kvs=cannyls(sync), datasize=1MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069917-10ad0000-d22b-11e8-850d-af16985ad809.png" width="24%" alt="GET: kvs=xfs, datasize=1MB" title="GET: kvs=xfs, datasize=1MB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069925-1571b400-d22b-11e8-9502-a17ddb0c519c.png" width="24%" alt="GET: kvs=rocksdb, datasize=1MB" title="GET: kvs=rocksdb, datasize=1MB"/>
 
 #### データサイズ=10MB
 
@@ -220,10 +220,10 @@ TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサ�
 |     xfs |  5.759 | 0.167162 |  0.269709 |  1.045060 |
 | rocksdb |  1.107 | 0.858279 |  2.338944 |  2.997740 |
 
-<img src="https://user-images.githubusercontent.com/181413/47069975-36d2a000-d22b-11e8-877f-70d5316990b8.png" width="160px" alt="GET: kvs=cannyls, datasize=10MB" title="GET: kvs=cannyls, datasize=10MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069980-3afebd80-d22b-11e8-89c6-81523154d67e.png" width="160px" alt="GET: kvs=cannyls(sync), datasize=10MB" title="GET: kvs=cannyls(sync), datasize=10MB" />
-<img src="https://user-images.githubusercontent.com/181413/47069986-3df9ae00-d22b-11e8-9ee7-d382cb45b60b.png" width="160px" alt="GET: kvs=xfs, datasize=10MB" title="GET: kvs=xfs, datasize=10MB"/>
-<img src="https://user-images.githubusercontent.com/181413/47069993-418d3500-d22b-11e8-8ecd-d13d3a5ff2c5.png" width="160px" alt="GET: kvs=rocksdb, datasize=10MB" title="GET: kvs=rocksdb, datasize=10MB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069975-36d2a000-d22b-11e8-877f-70d5316990b8.png" width="24%" alt="GET: kvs=cannyls, datasize=10MB" title="GET: kvs=cannyls, datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069980-3afebd80-d22b-11e8-89c6-81523154d67e.png" width="24%" alt="GET: kvs=cannyls(sync), datasize=10MB" title="GET: kvs=cannyls(sync), datasize=10MB" />
+<img src="https://user-images.githubusercontent.com/181413/47069986-3df9ae00-d22b-11e8-9ee7-d382cb45b60b.png" width="24%" alt="GET: kvs=xfs, datasize=10MB" title="GET: kvs=xfs, datasize=10MB"/>
+<img src="https://user-images.githubusercontent.com/181413/47069993-418d3500-d22b-11e8-8ecd-d13d3a5ff2c5.png" width="24%" alt="GET: kvs=rocksdb, datasize=10MB" title="GET: kvs=rocksdb, datasize=10MB"/>
 
 ### DELETE
 
