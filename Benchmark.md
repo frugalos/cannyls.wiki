@@ -5,7 +5,7 @@ CannyLSが主眼に置いている「大容量HDD上でのランダムアクセ�
 測定内容
 -------
 
-- 約**1TB**分のデータに対して各種操作を実行し、その所要時間(レイテンシ)を計測する
+- 約**1TB**分のデータに対して各種操作を逐次的に実行し、その所要時間(レイテンシ)を計測する
   - ※ 理想的には、もう一桁以上は大きなサイズの方が望ましいが、今回は時間の都合上1TBとした
 - キーは**16バイト**のランダムバイト列
 - 値は以下のそれぞれのサイズのランダムバイト列:
@@ -28,43 +28,52 @@ CannyLSが主眼に置いている「大容量HDD上でのランダムアクセ�
 測定環境
 -------
 
-- CPU: 32 * `Intel(R) Xeon(R) CPU E5-2630L v3 @ 1.80GHz`
+- CPU: Intel(R) Xeon(R) CPU E5-2630L v3 @ 1.80GHz
 - RAM: 64GB
-- DISK(HDD):
+- HDD:
   - 容量: 3TB
   - 回転数: 15,000rpm
-  - ファイルシステムフォーマット: xfs
+  - ファイルシステム: XFS
+- OS: Scientific Linux 7.2
 
-
-
-仕様ツール
-----------
-
-[ekvsb](https://github.com/sile/ekvsb)を用いたHDD上でのベンチマーク結果。
-
-比較対象
+測定対象
 --------
 
-- cannyls
-- rocksdb
-- filesystem
-  - xfs (ただしこれを選択した明確な意図はない)
-
-### バージョン
-
-- cannyls: TODO
-- cannyls(sync): `journal_sync_interval = 0`
-- rocksdb: TODO
-- ekvsb: TODO
+以下の四つの組み込みKSV(ではないものもあるが）に対して、測定を実施する:
+- cannyls:
+  - CannyLSのデフォルトパラメータを使用したもの (https://crates.io/crates/cannyls/0.9.0)
+  - 測定コマンド: `ekvsb run cannyls ...`
+- cannyls(sync):
+  - CannyLSの[[ジャーナルメモリバッファ|Journal Memory Buffer]]を無効にしたもの
+  - プロセスクラッシュ時の整合性保証は最大化されるが、その分性能は劣化する
+  - 測定コマンド: `ekvsb run cannyls --journal-sync-interval 0 ...`
+- xfs:
+  - xfsフォーマットのファイルシステムをKVS的に利用したもの
+  - 具体的には、以下のように利用している:
+    - 一エントリが一ファイル
+    - 単一ディレクトリ内の大量のファイルが作成されることを避けるために、キーのハッシュの上位三バイトを用いて、以下のようなパスを生成している
+      - `{ハッシュの一バイト目}/{ハッシュの二バイト目}/{ハッシュの三バイト目}/{キー名}`
+  - xfsがフォーマットとして選択された強い理由はない（たまたま測定環境がxfsだったため）
+  - 測定コマンド: `ekvsb run builtin::fs ...`
+- rocksdb:
+  - LevelDBから派生したFacebookが開発している組み込みKVS (https://crates.io/crates/rocksdb/0.10.1
+)
+  - Rustバインディングの[デフォルトパラメータ](https://docs.rs/rocksdb/0.10.1/rocksdb/struct.Options.html)を使用して計測
+  - 測定コマンド: `ekvsb run rocksdb ...`
 
 ### 注意
 
-- RocksDBのパラメータはデフォルトのもの(TODO: link)を使用しており特にチューニングは行っていない
-- そもそもRocksDB自体が"especially suited for storing data on flash drives (by [README.md](https://github.com/facebook/rocksdb/blob/141ef7f8d37e03a9f3c2d726099f634e2e82c908/README.md))"と記載のある通り、HDD向けには設計されていないので、比較対象としては不適切なところがある:
-  - 「Rustから利用可能」かつ「有名な組み込みKVS」という点で、あまり選択肢が無かったので仕方なくRocksDBを比較対象とした
+- XFSおよびRocksDBの結果は、あくまでも参考として載せられているものであり、これら自体の最大性能を示すものではない
+  - 両者ともに特にチューニング等は行っていない
+- 特にRocksDBに関しては「A Persistent Key-Value Store for Flash and RAM Storage」と[README](https://github.com/facebook/rocksdb/blob/master/README.md)で銘打たれており、そもそもHDD向けでは無いことは留意しておく必要がある
+- Rustから利用可能なより適切な、HDDを対象として組み込みKVSが存在する場合には、比較対象をそちらに変更する可能性がある
 
 測定結果
 -------
+
+各操作の測定結果。
+掲載順序は全て`cannyls, cannyls(sync), xfs, rocksdb`となっている。
+また、掲載されている想定結果(レイテンシ)の図に関しては、全てY軸の上限が五秒で統一されている。
 
 ### PUT (新規)
 
