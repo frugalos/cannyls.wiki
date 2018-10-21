@@ -9,8 +9,8 @@ lump
 
 ストレージ内のlumpに対する各操作(e.g., GET/PUT/DELETE)は、[LumpId]をキーとして実行される。
 
-[LumpId]: https://docs.rs/cannyls/1/cannyls/lump/struct.LumpId.html
-[LumpData]: https://docs.rs/cannyls/1/cannyls/lump/struct.LumpData.html
+[LumpId]: https://docs.rs/cannyls/0.9/cannyls/lump/struct.LumpId.html
+[LumpData]: https://docs.rs/cannyls/0.9/cannyls/lump/struct.LumpData.html
 
 lumpインデックス
 ---------------
@@ -38,7 +38,7 @@ HDDやSSDのような永続化デバイス(i.e., 電源を切ってもデータ�
 
 操作的には[NonVolatileMemory]トレイトの実装物のことを指しており、それらは[lump](#lump)の保存先として利用可能となっている。
 
-[NonVolatileMemory]: https://docs.rs/cannyls/1/cannyls/nvm/trait.NonVolatileMemory.html
+[NonVolatileMemory]: https://docs.rs/cannyls/0.9/cannyls/nvm/trait.NonVolatileMemory.html
 
 埋め込みlump
 ------------
@@ -78,7 +78,7 @@ lump群を格納するためのストレージ、あるいは、そのインス�
 
 "ストレージ"という用語はデータ構造(lusf)や永続化されているデータ集合を表現する意味合いが強い。実際にそれをプログラム内で使用する際には、対象のストレージインスタンスを管理する[デバイス](#デバイス)を起動し、それを経由して各種操作を実行することになる。
 
-[Storage構造体]: https://docs.rs/cannyls/1/cannyls/storage/struct.Storage.html
+[Storage構造体]: https://docs.rs/cannyls/0.9/cannyls/storage/struct.Storage.html
 
 ダイレクトI/O
 ------------
@@ -101,7 +101,7 @@ HDDやSDD等の物理ディスクのことを指す。
 
 プログラム上の構成要素としては[Deadline列挙体]に対応する。
 
-[Deadline列挙体]: https://docs.rs/cannyls/1/cannyls/deadline/enum.Deadline.html
+[Deadline列挙体]: https://docs.rs/cannyls/0.9/cannyls/deadline/enum.Deadline.html
 
 デバイス
 --------
@@ -117,8 +117,8 @@ APIとしては[Storage構造体]を直接操作することも可能になっ�
 - 複数スレッドからの要求の発行
 - バックグラウンドタスクの実行 (e.g., [[ジャーナル領域のGC|Journal Region GC]])
 
-[Device構造体]: https://docs.rs/cannyls/1/cannyls/device/struct.Device.html
-[DeviceHandle構造体]: https://docs.rs/cannyls/1/cannyls/device/struct.DeviceHandle.html
+[Device構造体]: https://docs.rs/cannyls/0.9/cannyls/device/struct.Device.html
+[DeviceHandle構造体]: https://docs.rs/cannyls/0.9/cannyls/device/struct.DeviceHandle.html
 
 データ領域
 ---------

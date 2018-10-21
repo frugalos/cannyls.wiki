@@ -10,5 +10,5 @@ CannyLSは、内部状態をモニタリングするための様々なメトリ�
 
 [Prometheus]: https://prometheus.io/
 [Grafana]: https://grafana.com/
-[metricsモジュール]: https://docs.rs/cannyls/1/cannyls/metrics/index.html
+[metricsモジュール]: https://docs.rs/cannyls/0.9/cannyls/metrics/index.html
 [cannyls-dashboard.json]: ../blob/master/grafana/cannyls-dashboard.json

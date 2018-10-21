@@ -15,9 +15,9 @@ Linuxの場合には、この物理ブロックサイズは、大抵のケース
 
 参考: [Man page of OPEN#O_DIRECT](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/open.2.html#lbAQ)
 
-[`NonVolatileMemory`]: https://docs.rs/cannyls/1/cannyls/nvm/trait.NonVolatileMemory.html
-[`NonVolatileMemory::block_size`]: https://docs.rs/cannyls/1/cannyls/nvm/trait.NonVolatileMemory.html#tymethod.block_size
-[`Storage`]: https://docs.rs/cannyls/1/cannyls/storage/struct.Storage.html
+[`NonVolatileMemory`]: https://docs.rs/cannyls/0.9/cannyls/nvm/trait.NonVolatileMemory.html
+[`NonVolatileMemory::block_size`]: https://docs.rs/cannyls/0.9/cannyls/nvm/trait.NonVolatileMemory.html#tymethod.block_size
+[`Storage`]: https://docs.rs/cannyls/0.9/cannyls/storage/struct.Storage.html
 
 ストレージが使用するブロックのサイズ
 --------------------------------
@@ -81,4 +81,3 @@ CannyLSではディスクアクセス回数を最小化するために、イン�
 - データ領域の最大容量を増やしたい
   - 理屈上は、ブロックサイズを倍にすれば、データ領域の最大容量も倍になることになる
   - ただし、実際に実施するためには実装の変更も必要
-
