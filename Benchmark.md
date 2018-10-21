@@ -146,6 +146,7 @@ $ ${対象KVS用の測定コマンド} < workload.update.100kb.json > result.upd
 $ ekvsb summary < result.update.100kb.json
 $ ekvsb plot png update.100kb.png --title "PUT(update): kvs=${KVS名}, datasize=100KB" --y-max 5 < result.update.100kb.json
 ```
+※ 事前に`PUT(新規)`の測定が実施されていることが前提
 
 #### データサイズ: 100KB
 
@@ -179,6 +180,7 @@ $ ekvsb plot png update.100kb.png --title "PUT(update): kvs=${KVS名}, datasize=
 <img src="https://user-images.githubusercontent.com/181413/47069660-6b922780-d22a-11e8-9df7-d3ced61fa6ae.png" width="24%" alt="PUT(update): kvs=cannyls, datasize=1MB" title="PUT(update): kvs=rocksdb, datasize=1MB" />
 
 データサイズが100KBの場合に比べて、全体的にスループットが向上する形となっている。ただしrocksdbだけは逆にスループットが下がっている。
+一回のPUTのレイテンシに関しては、データサイズが増えた分だけ長くなっている。
 
 #### データサイズ: 10MB
 
@@ -198,11 +200,14 @@ $ ekvsb plot png update.100kb.png --title "PUT(update): kvs=${KVS名}, datasize=
 
 ### 操作: GET
 
-TODO
-
-TODO: 結果概要
-
-TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサイズを増やしたらまた性能が変化しそう。cannylsはそもそもダイレクトI/Oを使用していないので、その辺りの影響は受けない。TODO: ページキャッシュの影響を確かめるためにrocksdbで同じベンチマークを二回流してみて二回目が最初から早くなること確認する)
+測定および結果生成コマンド(データサイズが100KBの場合):
+```console
+$ ekvsb workload GET --count 100000 --population-size 10000000 --shuffle bar --key-size 16 --seed foo > workload.get.100kb.json
+$ ${対象KVS用の測定コマンド} < workload.get.100kb.json > result.get.100kb.json
+$ ekvsb summary < result.get.100kb.json
+$ ekvsb plot png get.100kb.png --title "GET: kvs=${KVS名}, datasize=100KB" --y-max 5 < result.get.100kb.json
+```
+※ 事前に`PUT(新規)`の測定が実施されていることが前提
 
 #### データサイズ: 100KB
 
@@ -218,6 +223,9 @@ TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサ�
 <img src="https://user-images.githubusercontent.com/181413/47069826-de9b9e00-d22a-11e8-8c57-e72db0b3d505.png" width="24%" alt="GET: kvs=xfs, datasize=100KB" title="GET: kvs=xfs, datasize=100KB"/>
 <img src="https://user-images.githubusercontent.com/181413/47069838-e22f2500-d22a-11e8-9758-4c5d5e24ef62.png" width="24%" alt="GET: kvs=rocksdb, datasize=100KB" title="GET: kvs=rocksdb, datasize=100KB"/>
 
+cannylsのジャーナルメモリバッファはGET操作には影響を与えないので、今回は有り無しどちらの場合でも似たような結果となっている。
+各KVSの結果はそれぞれ特徴的で「cannylsは全体的に安定」、「xfsは全体的にバラついている」、「rocksdbは最初はバラつきが激しいがしばらくしたら低いレイテンシで安定（ページキャッシュの影響？）」といった傾向となっている。
+
 #### データサイズ: 1MB
 
 | KVS | スループット | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
@@ -231,6 +239,8 @@ TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサ�
 <img src="https://user-images.githubusercontent.com/181413/47069908-0b4fb580-d22b-11e8-83d1-78d882791d06.png" width="24%" alt="GET: kvs=cannyls(sync), datasize=1MB" title="GET: kvs=cannyls(sync), datasize=1MB" />
 <img src="https://user-images.githubusercontent.com/181413/47069917-10ad0000-d22b-11e8-850d-af16985ad809.png" width="24%" alt="GET: kvs=xfs, datasize=1MB" title="GET: kvs=xfs, datasize=1MB"/>
 <img src="https://user-images.githubusercontent.com/181413/47069925-1571b400-d22b-11e8-9502-a17ddb0c519c.png" width="24%" alt="GET: kvs=rocksdb, datasize=1MB" title="GET: kvs=rocksdb, datasize=1MB"/>
+
+大まかな傾向はデータサイズが100KBの時と同様だが、サイズ増加の影響でスループットは全体的に向上している。また、rocksdbのレイテンシが安定するまでに要する操作回数も多くなっている。
 
 #### データサイズ: 10MB
 
@@ -246,9 +256,19 @@ TODO: ページキャッシュの話に少し触れる（rocksdbとかはHDDサ�
 <img src="https://user-images.githubusercontent.com/181413/47069986-3df9ae00-d22b-11e8-9ee7-d382cb45b60b.png" width="24%" alt="GET: kvs=xfs, datasize=10MB" title="GET: kvs=xfs, datasize=10MB"/>
 <img src="https://user-images.githubusercontent.com/181413/47069993-418d3500-d22b-11e8-8ecd-d13d3a5ff2c5.png" width="24%" alt="GET: kvs=rocksdb, datasize=10MB" title="GET: kvs=rocksdb, datasize=10MB"/>
 
+これも傾向としては、データサイズが100KBから1MBに変わった場合と同様（スループットは向上し、レイテンシは長くなり、rocksdbの性能劣化が目立つ）。
+
 ### 操作: DELETE
 
-TODO
+測定および結果生成コマンド(データサイズが100KBの場合):
+```console
+$ ekvsb workload DELETE --count 100000 --population-size 10000000 --shuffle baz --key-size 16 --seed foo > workload.delete.100kb.json
+$ ${対象KVS用の測定コマンド} < workload.delete.100kb.json > result.delete.100kb.json
+$ ekvsb summary < result.delete.100kb.json
+```
+※ 事前に`PUT(新規)`の測定が実施されていることが前提
+
+なおDELETEに関しては、表を見れば十分に傾向が把握可能なため、図の掲載は省略している。
 
 #### データサイズ: 100KB
 
@@ -259,7 +279,10 @@ TODO
 |     xfs |  38.753 | 0.018704 |  0.061354 |  3.680779 |
 | rocksdb | **118,899.689** | **0.000008** |  **0.000015** |  **0.001429** |
 
-TODO: 100usポーリングについての注釈
+rocksdbが圧倒的に速く、逆にxfsは大幅に遅くなっている。
+
+cannylsはその中間で、ジャーナルバッファが有効になっている方が性能は良いが、無効な場合でもそこまで極端に劣化している訳ではない。
+なお現状のekvsbの実装では、cannylsが非同期インタフェースを提供している関係上、DELETE操作を発行した後に100us間隔でその結果をポーリングしているので、その間隔をもう少し短くすれば、測定上のレイテンシがもっと向上する可能性はある。
 
 #### データサイズ: 1MB
 
@@ -270,6 +293,8 @@ TODO: 100usポーリングについての注釈
 |     xfs |  34.177 | 0.026111 |  0.061702 |  2.431488 |
 | rocksdb | **308,862.363** | **0.000003** |  **0.000005** |  **0.000527** |
 
+データサイズが100KBの場合と同様。
+
 #### データサイズ: 10MB
 
 | KVS | 秒間処理数 | レイテンシ(中央) | レイテンシ(99%点) | レイテンシ(最大) |
@@ -279,14 +304,14 @@ TODO: 100usポーリングについての注釈
 |     xfs |  44.313 | 0.020823 |  0.063784 |  0.098553 |
 | rocksdb | **95,195.420** | **0.000006** |  **0.000015** |  0.001647 |
 
+データサイズが100KBの場合と同様。
+
 ### 操作: LOAD
 
-起動に要した時間。
-
-- ページキャッシュは事前にクリア
-- xfsは実質何もしない場合の参考値扱い
-- timeコマンドで計測
-- TODO: rocksdbにページキャッシュ有り版を追加
+以下の方法で、各KVSの起動に要する時間を計測:
+```console
+$ time echo '[]' | ${対象KVS用の測定コマンド}
+```
 
 | KVS | データサイズ | 起動時間 |
 |-----|-----------:|--------:|
@@ -302,6 +327,15 @@ TODO: 100usポーリングについての注釈
 | rocksdb | 100 KB | 170.773 |
 | rocksdb | 1 MB | 178.919 |
 | rocksdb | 10 MB | 112.335 |
+| rocksdb(ページキャッシュ未クリア) | 100 KB | 2.411 |
+| rocksdb(ページキャッシュ未クリア) | 1 MB | 1.825 |
+| rocksdb(ページキャッシュ未クリア) | 10 MB | 1.953 |
+
+ファイルシステムに関しては特別な起動処理は不要なので、当然xfsが一番短い結果となっている（実質上、コマンドの起動・停止時間そのもの）。
+
+rocksdbは事前にページキャッシュに載っているかどうかで、大幅に起動時間に差が出ていた。ページキャッシュに必要なデータが事前に載っている場合には、かなり良好な結果となっているが、逆にページキャッシュがクリアされている場合の起動時間はこの中では一番長いものとなっている。また、起動時間はDBのサイズにのみ影響を受けているように見える。
+
+cannylsは、起動時間が要素数に比例して長くなっている。おそらく要素数がもう一桁増えれば、rocksdb（ページキャッシュ無）よりも起動時に時間が掛かるようになるのではないかと思われる。
 
 さいごに
 -------
