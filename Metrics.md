@@ -2,9 +2,8 @@ CannyLSは、内部状態をモニタリングするための様々なメトリ�
 
 例えば[Grafana]で[cannyls-dashboard.json]をインポートすることで、以下のようなダッシュボードが利用可能となる。
 
-![summary](https://media.github.o-in.dwango.co.jp/user/50/files/fd2c3d48-c1c2-11e8-97b9-4ec598875a18)
-
-![Journal Region](https://media.github.o-in.dwango.co.jp/user/50/files/2cafbe82-c1c3-11e8-801b-114c0ab5ff70)
+![Summary Dashboard](https://user-images.githubusercontent.com/181413/47477638-35bff500-d861-11e8-92d6-2832cecfa70f.png)
+![Journal Region DashBoard](https://user-images.githubusercontent.com/181413/47477640-3789b880-d861-11e8-9eed-1b33a6e7bd84.png)
 
 収集されているメトリクスの一覧に関しては[metricsモジュール]以下のドキュメントが詳しい。
 
