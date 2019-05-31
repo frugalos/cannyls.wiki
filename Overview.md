@@ -89,7 +89,7 @@ CannyLSでの計算量やディスクアクセス回数の概観を掴んで貰�
 
 ### LIST、LIST_RANGE
 
-- (1) lumpインデックスから、対象となるlumpのID一覧を取得する: `O(m = 対象lump数)`
+- (1) lumpインデックスから、対象となるlumpのID一覧を取得する: `O(log n + (m = 対象lump数))`
 
 ### PUT
 
