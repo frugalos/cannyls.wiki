@@ -16,6 +16,7 @@ Contents:
   - [[I/O Scheduling based on Request Deadlines]]
   - [[Storage Block Size and NVM Block Size]]
   - [[Storage Format]]
+  - [[Safe Release Mode]]
 - [[Benchmark]]
 - [[Metrics]]
 - [[Related Tools and Crates]]
